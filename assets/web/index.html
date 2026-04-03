@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Namibia Uranium Portal - Education & Awareness Platform</title>
+    <meta name="description" content="Comprehensive uranium education portal for Namibia. Explore interactive maps, mining methods, sustainability data, and educational resources about uranium mining and nuclear energy." />
+    <meta name="author" content="Namibia Uranium Portal" />
+    <meta name="keywords" content="Namibia, uranium, mining, nuclear energy, education, sustainability, interactive map, STEM" />
+
+    <meta property="og:title" content="Namibia Uranium Portal - Education & Awareness Platform" />
+    <meta property="og:description" content="Explore Namibia's uranium resources through interactive maps, educational games, and comprehensive sustainability data. Perfect for students, researchers, and curious minds." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lovable_dev" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <script>
+      (function () {
+        window.__portalBootErrors = [];
+
+        function renderError(message) {
+          try {
+            var root = document.getElementById('root');
+            if (!root) return;
+            root.innerHTML = '<pre style="white-space:pre-wrap;padding:16px;font:14px/1.5 monospace;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;">' +
+              message.replace(/[&<>]/g, function (char) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char];
+              }) +
+              '</pre>';
+          } catch (error) {
+            console.error('Failed to render portal boot error', error);
+          }
+        }
+
+        function recordError(prefix, value) {
+          var message = prefix + ': ' + value;
+          window.__portalBootErrors.push(message);
+          console.error(message);
+          renderError(message);
+        }
+
+        window.addEventListener('error', function (event) {
+          if (event && event.message) {
+            var details = event.message;
+            if (event.filename) {
+              details += ' @ ' + event.filename + ':' + event.lineno + ':' + event.colno;
+            }
+            if (event.error && event.error.stack) {
+              details += '\n' + event.error.stack;
+            }
+            recordError('window.error', details);
+          } else if (event && event.target) {
+            var target = event.target.src || event.target.href || 'unknown resource';
+            var resourceMessage = 'resource.error: ' + target + ' (' + (event.target.tagName || 'unknown') + ')';
+            window.__portalBootErrors.push(resourceMessage);
+            console.error(resourceMessage);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (event) {
+          recordError('unhandledrejection', event && event.reason ? event.reason : 'unknown rejection');
+        });
+      })();
+    </script>
+    
+    <!-- Favicons -->
+    <link rel="icon" href="./favicon-mining.png" type="image/png">
+    <link rel="apple-touch-icon" href="./favicon-namibia.png">
+    <script type="module" src="./assets/index-BB9OlVTQ.js"></script>
+    <link rel="stylesheet" href="./assets/index-Doc4XF1c.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
