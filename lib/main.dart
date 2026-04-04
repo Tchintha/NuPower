@@ -16,7 +16,7 @@ import 'pages/contact_page.dart';
 import 'pages/dashboards_page.dart';
 import 'pages/home_page.dart';
 import 'pages/legal_page.dart';
-import 'pages/market_page.dart';
+import 'pages/coastal_nav_page.dart';
 import 'pages/mining_page.dart';
 import 'pages/privacy_page.dart';
 import 'pages/safety_page.dart';
@@ -241,9 +241,9 @@ class _AppShellState extends State<AppShell> {
         body: MiningPage(),
       ),
       const _AppPage(
-        title: 'Market',
+        title: 'Costal Nav',
         icon: Icons.show_chart_rounded,
-        body: MarketPage(),
+        body: CoastalNavPage(),
         isPrimary: true,
       ),
       const _AppPage(
