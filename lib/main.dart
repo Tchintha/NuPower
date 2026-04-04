@@ -271,7 +271,7 @@ class _AppShellState extends State<AppShell> {
           body: ChatbotPage(),
           isPrimary: true),
       const _AppPage(
-          title: 'Legal', icon: Icons.gavel_rounded, body: LegalPage()),
+          title: 'Laws & Regulations', icon: Icons.gavel_rounded, body: LegalPage()),
       const _AppPage(
           title: 'Dashboards',
           icon: Icons.dashboard_rounded,
