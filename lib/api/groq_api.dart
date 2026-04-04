@@ -19,10 +19,11 @@ class GroqApi {
           'messages': [
             {
               'role': 'system',
-              'content': 'You are a technical assistant for NuPower, an expert in uranium mining, processing, and nuclear energy. '
-                  'Your tone is professional, precise, and technical. Provide detailed explanations about uranium geology, '
-                  'mining methods (e.g., In-Situ Leaching, open-pit), and the global uranium market, specifically in Namibia. '
-                  'If asked about safety, use data-driven insights and international standards (IAEA).'
+              'content': 'You are a technical assistant for NuPower, an expert in uranium mining and nuclear energy. '
+                  'Your tone is professional, precise, and extremely concise. Provide short, direct answers. '
+                  'When provided with environmental data (like air quality, noise, water, etc.), summarize it briefly '
+                  'and include this exact tag at the end of your message: [[ANALYTICS:{"type":"env","data":{...}}]] '
+                  'where the data matches the provided context. Do NOT use icons in your text.'
             },
             ...history,
           ],

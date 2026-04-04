@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../backend/chatbot_service.dart';
 import '../backend/app_localization.dart';
 import '../ui/portal_design.dart';
+import 'dart:convert';
 
 class ChatbotPage extends StatefulWidget {
   const ChatbotPage({super.key});
@@ -438,15 +439,7 @@ class _MessageBubble extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    message.content,
-                    style: TextStyle(
-                      color: isUser ? Colors.white : PortalColors.textSoftDark,
-                      fontSize: 15,
-                      height: 1.5,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  _buildContentWithAnalytics(message.content, isUser),
                   const SizedBox(height: 4),
                   Text(
                     '${message.timestamp.hour}:${message.timestamp.minute.toString().padLeft(2, '0')}',
@@ -462,6 +455,194 @@ class _MessageBubble extends StatelessWidget {
           if (isUser) const SizedBox(width: 32), 
         ],
       ),
+    );
+  }
+
+  Widget _buildContentWithAnalytics(String content, bool isUser) {
+    // Regex to find [[ANALYTICS:{...}]]
+    final regex = RegExp(r'\[\[ANALYTICS:(.*?)\]\]');
+    final match = regex.firstMatch(content);
+
+    if (match == null) {
+      return Text(
+        content,
+        style: TextStyle(
+          color: isUser ? Colors.white : PortalColors.textSoftDark,
+          fontSize: 15,
+          height: 1.5,
+          fontWeight: FontWeight.w500,
+        ),
+      );
+    }
+
+    // Split content into text and analytics
+    final textPart = content.replaceFirst(match.group(0)!, '').trim();
+    final jsonStr = match.group(1)!;
+    String mode = 'current';
+    Map<String, dynamic>? data;
+    List<dynamic>? listData;
+
+    try {
+      final decoded = jsonDecode(jsonStr);
+      if (decoded['type'] == 'env') {
+        mode = decoded['mode'] ?? 'current';
+        if (mode == 'current') {
+          data = decoded['data']?['current'];
+        } else if (mode == 'forecast') {
+          listData = decoded['data']?['forecast'];
+        } else if (mode == 'history') {
+          listData = decoded['data']?['history'];
+        }
+      }
+    } catch (_) {}
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (textPart.isNotEmpty)
+          Text(
+            textPart,
+            style: TextStyle(
+              color: isUser ? Colors.white : PortalColors.textSoftDark,
+              fontSize: 15,
+              height: 1.5,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        if (data != null || listData != null) ...[
+          const SizedBox(height: 12),
+          _EnvironmentAnalyticsCard(mode: mode, data: data, listData: listData),
+        ],
+      ],
+    );
+  }
+}
+
+class _EnvironmentAnalyticsCard extends StatelessWidget {
+  final String mode;
+  final Map<String, dynamic>? data;
+  final List<dynamic>? listData;
+
+  const _EnvironmentAnalyticsCard({
+    required this.mode,
+    this.data,
+    this.listData,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    String title = 'Environmental Analysis';
+    if (mode == 'forecast') title = 'Environmental Forecast';
+    if (mode == 'history') title = 'Historical Trends';
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFEEEEEE)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title.toUpperCase(),
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              color: PortalColors.brandPrimary,
+              letterSpacing: 1.2,
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (mode == 'current' && data != null) _buildCurrentGrid(data!),
+          if ((mode == 'forecast' || mode == 'history') && listData != null) _buildTrendList(listData!),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCurrentGrid(Map<String, dynamic> current) {
+    final List<Map<String, String>> items = [];
+    if (current['air'] != null) items.add({'label': 'Air Quality', 'value': '${current['air']} AQI'});
+    if (current['noise'] != null) items.add({'label': 'Noise Level', 'value': '${current['noise']} dB'});
+    if (current['temp'] != null) items.add({'label': 'Temperature', 'value': '${current['temp']}°C'});
+    if (current['water'] != null) items.add({'label': 'Water Quality', 'value': current['water'].toString()});
+    if (current['pollen'] != null) items.add({'label': 'Pollen Index', 'value': current['pollen'].toString()});
+    if (current['uv'] != null) items.add({'label': 'UV Index', 'value': current['uv'].toString()});
+
+    return Wrap(
+      spacing: 16,
+      runSpacing: 12,
+      children: items.map((item) => _buildDataItem(item['label']!, item['value']!)).toList(),
+    );
+  }
+
+  Widget _buildTrendList(List<dynamic> list) {
+    // Show top 4 items for brevity
+    final items = list.take(4).toList();
+    
+    return Column(
+      children: items.map((item) {
+        String label = 'Item';
+        String value = 'Value';
+        
+        // Meersens often uses 'datetime' or similar for list items
+        if (item is Map) {
+          label = item['datetime']?.toString().split('T').first ?? 'Result';
+          value = item['index']?['value']?.toString() ?? item['value']?.toString() ?? 'Data';
+        }
+
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                label,
+                style: const TextStyle(fontSize: 13, color: PortalColors.textSoft),
+              ),
+              Text(
+                value,
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: PortalColors.textSoftDark),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildDataItem(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label.toUpperCase(),
+          style: const TextStyle(
+            fontSize: 9,
+            fontWeight: FontWeight.w700,
+            color: PortalColors.textSoft,
+            letterSpacing: 0.5,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: PortalColors.textSoftDark,
+          ),
+        ),
+      ],
     );
   }
 }

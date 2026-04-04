@@ -1,5 +1,8 @@
 import 'package:uuid/uuid.dart';
+import 'package:geolocator/geolocator.dart';
 import '../api/groq_api.dart';
+import '../api/environment_api.dart';
+import 'dart:convert';
 
 class ChatMessage {
   final String id;
@@ -52,11 +55,19 @@ class ChatbotService {
   }
 
   Future<String> generateResponse(String userQuery) async {
-    // Collect last 4 question-response pairs for context (approx. 8 messages total)
-    // The user specifically asked for "just the last 4 questions"
+    // Detect environmental intent and mode
+    final isEnvQuery = _isEnvironmentalQuery(userQuery);
+    final mode = _getTemporalMode(userQuery);
+    String? envContext;
+
+    if (isEnvQuery) {
+      envContext = await _getEnvironmentalContext(mode);
+    }
+
+    // Collect last 4 question-response pairs for context
     final recentHistory = _conversationHistory
         .reversed
-        .take(8) // 4 pairs of user-bot messages
+        .take(8)
         .toList()
         .reversed
         .map((msg) => {
@@ -65,8 +76,59 @@ class ChatbotService {
             })
         .toList();
 
+    // Inject environmental context if available
+    if (envContext != null) {
+      recentHistory.insert(0, {
+        'role': 'system',
+        'content': 'CURRENT ENVIRONMENTAL DATA ($mode mode) AT USER LOCATION: $envContext. '
+            'If mode is forecast, summarize upcoming trends. If mode is history, summarize past trends. '
+            'Be extremely brief. Always include the tag: [[ANALYTICS:{"type":"env","mode":"$mode","data":$envContext}]]'
+      });
+    }
+
     // Call Groq API
     return await GroqApi.generateResponse(recentHistory);
+  }
+
+  bool _isEnvironmentalQuery(String query) {
+    final lower = query.toLowerCase();
+    final keywords = [
+      'air', 'pollution', 'noise', 'water', 'uv', 'pollen', 'weather', 'environment',
+      'smog', 'breathing', 'quality', 'level', 'hot', 'cold', 'temperature', 'rain'
+    ];
+    return keywords.any((k) => lower.contains(k));
+  }
+
+  String _getTemporalMode(String query) {
+    final lower = query.toLowerCase();
+    if (lower.contains('tomorrow') || lower.contains('forecast') || lower.contains('upcoming') || lower.contains('future') || lower.contains('will it')) {
+      return 'forecast';
+    }
+    if (lower.contains('yesterday') || lower.contains('history') || lower.contains('past') || lower.contains('was it')) {
+      return 'history';
+    }
+    return 'current';
+  }
+
+  Future<String?> _getEnvironmentalContext(String mode) async {
+    try {
+      double lat = -22.56; // Default: Windhoek
+      double lng = 17.08;
+
+      try {
+        final position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.low,
+          timeLimit: const Duration(seconds: 3),
+        );
+        lat = position.latitude;
+        lng = position.longitude;
+      } catch (_) {}
+
+      final data = await EnvironmentApiService.fetchCompleteData(lat, lng, mode: mode);
+      return jsonEncode(data.toJson());
+    } catch (e) {
+      return null;
+    }
   }
 
   // Legacy context methods removed in favor of Groq API
