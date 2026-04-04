@@ -89,8 +89,7 @@ class _ChatbotPageState extends State<ChatbotPage> {
     try {
       final responseBody = await _chatbotService.generateResponse(text);
       
-      // Artificial delay for "thinking" feel
-      await Future.delayed(const Duration(milliseconds: 1200));
+      // The API call itself provides a natural delay
 
       _addBotMessage(responseBody);
     } catch (e) {
