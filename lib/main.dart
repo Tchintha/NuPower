@@ -15,8 +15,6 @@ import 'pages/education_page.dart';
 import 'pages/contact_page.dart';
 import 'pages/dashboards_page.dart';
 import 'pages/home_page.dart';
-import 'pages/kids_adventure_page.dart';
-import 'pages/kids_page.dart';
 import 'pages/legal_page.dart';
 import 'pages/market_page.dart';
 import 'pages/mining_page.dart';
@@ -24,7 +22,6 @@ import 'pages/privacy_page.dart';
 import 'pages/safety_page.dart';
 import 'pages/technology_page.dart';
 import 'pages/terms_page.dart';
-import 'pages/updates_page.dart';
 import 'pages/chatbot_page.dart';
 import 'pages/fpu_deployment_page.dart';
 import 'widgets/account_sheet.dart';
@@ -276,17 +273,9 @@ class _AppShellState extends State<AppShell> {
       const _AppPage(
           title: 'Legal', icon: Icons.gavel_rounded, body: LegalPage()),
       const _AppPage(
-          title: 'Kids', icon: Icons.child_care_rounded, body: KidsPage()),
-      const _AppPage(
-          title: 'Kids Adventure',
-          icon: Icons.explore_rounded,
-          body: KidsAdventurePage()),
-      const _AppPage(
           title: 'Dashboards',
           icon: Icons.dashboard_rounded,
           body: DashboardsPage()),
-      const _AppPage(
-          title: 'Updates', icon: Icons.update_rounded, body: UpdatesPage()),
       const _AppPage(
           title: 'Privacy',
           icon: Icons.privacy_tip_rounded,
