@@ -56,16 +56,16 @@ class _KidsAdventurePageState extends State<KidsAdventurePage> {
           'Clean energy includes nuclear, solar, and wind power that do not create pollution.',
     ),
     _QuizQuestion(
-      question: 'Which type of mining uses special liquids underground?',
+      question: 'Which floating technology is usually placed on dams?',
       options: [
-        'Open pit mining',
-        'Underground mining',
-        'In-situ leaching',
-        'Surface mining',
+        'Floating solar',
+        'Floating wind',
+        'Floating nuclear',
+        'Wave energy',
       ],
-      correctIndex: 2,
+      correctIndex: 0,
       explanation:
-          'In-situ leaching uses special solutions to dissolve uranium underground.',
+          'Floating solar projects are often installed on reservoirs and dams where they save land and reduce evaporation.',
     ),
     _QuizQuestion(
       question: 'What is the center of an atom called?',

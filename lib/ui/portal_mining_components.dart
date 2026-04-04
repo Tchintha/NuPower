@@ -116,7 +116,7 @@ class MiningMethodCard extends StatelessWidget {
           const SizedBox(height: 10),
           _InfoRow(label: 'Best for', value: bestFor),
           const SizedBox(height: 6),
-          _InfoRow(label: 'Typical grade', value: gradeRange),
+          _InfoRow(label: 'Profile', value: gradeRange),
           const SizedBox(height: 12),
           const Text(
             'Advantages',
@@ -246,9 +246,9 @@ class UraniumOccurrenceCard extends StatelessWidget {
             style: const TextStyle(color: PortalColors.textSoft, height: 1.35),
           ),
           const SizedBox(height: 10),
-          _InfoRow(label: 'Extraction', value: extraction),
+          _InfoRow(label: 'Deployment', value: extraction),
           const SizedBox(height: 4),
-          _InfoRow(label: 'Grade range', value: grade),
+          _InfoRow(label: 'Maturity', value: grade),
           const SizedBox(height: 8),
           Wrap(
             spacing: 6,

@@ -16,9 +16,9 @@ class MiningPage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
             const PortalSectionHeroCard(
-              title: 'Mining Operations',
+              title: 'Floating Power Plants',
               description:
-                  'Explore Namibia\'s uranium mining operations from strategic locations to extraction methods, processing flow, and remote technology integration.',
+                  'Explore floating energy technologies, where they are already deployed, and how Namibia can use floating nuclear and hybrid systems for reliable power.',
             ),
             const SizedBox(height: 14),
             StaggeredListAnimation(
@@ -37,22 +37,22 @@ class MiningPage extends StatelessWidget {
                   children: [
                     AnimatedMetricCard(
                       value: '4',
-                      label: 'Extraction Methods',
+                      label: 'Technology Pathways',
                       accentColor: PortalColors.brandPrimary,
                     ),
                     AnimatedMetricCard(
-                      value: '24/7',
-                      label: 'Remote Operations',
+                      value: '3',
+                      label: 'Priority Namibian Sites',
                       accentColor: const Color(0xFF196FB5),
                     ),
                     AnimatedMetricCard(
-                      value: '3+',
-                      label: 'Mine Complexes',
+                      value: '2-7 yrs',
+                      label: 'Rollout Horizon',
                       accentColor: const Color(0xFF7A4A24),
                     ),
                     AnimatedMetricCard(
-                      value: 'High',
-                      label: 'Safety Compliance',
+                      value: '5',
+                      label: 'Safety Pillars',
                       accentColor: PortalColors.success,
                     ),
                   ],
@@ -61,156 +61,187 @@ class MiningPage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Text(
-              'Uranium Mining Methods',
+              'Floating Power Technology Types',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
             ),
             const SizedBox(height: 10),
             const MiningMethodCard(
-              title: 'Open Pit Mining',
-              icon: Icons.landscape_rounded,
+              title: 'Floating Solar (FPV)',
+              icon: Icons.solar_power_rounded,
               description:
-                  'Large-scale surface excavation for shallow deposits with high throughput and strong ore recovery.',
+                  'Solar panels are mounted on floating structures placed on dams and reservoirs.',
               bestFor:
-                  'Large, shallow ore bodies with low-to-medium uranium grades',
-              gradeRange: '0.05% - 0.2% U3O8',
+                  'High-sun inland water bodies where land conservation and evaporation control are priorities',
+              gradeRange: 'Commercial and mature',
               advantages: [
-                'High production rates and efficient bulk extraction',
-                'Lower operating cost per ton compared with underground mining',
-                'Straightforward equipment maintenance and logistics',
+                'Improves panel efficiency due to cooling from water',
+                'Reduces evaporation losses in drought-prone regions',
+                'Scalable by adding modular floating arrays',
               ],
               challenges: [
-                'Large surface footprint and landscape disturbance',
-                'Dust, water management, and rehabilitation complexity',
+                'Needs reservoir suitability and anchoring design',
+                'Requires cleaning and maintenance logistics on water',
               ],
             ),
             const SizedBox(height: 10),
             const MiningMethodCard(
-              title: 'In-Situ Leaching (ISL)',
-              icon: Icons.water_drop_rounded,
+              title: 'Floating Wind',
+              icon: Icons.air_rounded,
               description:
-                  'Chemical solutions dissolve uranium in place and recovery wells bring solution to surface processing.',
+                  'Wind turbines mounted on floating platforms anchored offshore in deeper waters.',
               bestFor:
-                  'Permeable sandstone-hosted deposits and confined aquifer systems',
-              gradeRange: '0.03% - 0.15% U3O8',
+                  'Coastlines with stronger offshore wind regimes where fixed-bottom turbines are limited',
+              gradeRange: 'Early commercial scale',
               advantages: [
-                'Minimal surface disturbance and smaller infrastructure needs',
-                'Lower worker exposure in active extraction zones',
-                'Faster startup than many conventional mine builds',
+                'Access to higher and more stable offshore wind speeds',
+                'Minimal land use footprint onshore',
+                'Can support long-term clean power and hydrogen pathways',
               ],
               challenges: [
-                'Groundwater monitoring and restoration requirements',
-                'Only viable in specific hydrogeological settings',
+                'High capital costs and marine engineering complexity',
+                'Grid interconnection and port support are critical',
               ],
             ),
             const SizedBox(height: 10),
             const MiningMethodCard(
-              title: 'Underground Mining',
-              icon: Icons.engineering_rounded,
+              title: 'Floating Gas / Thermal Powerships',
+              icon: Icons.local_fire_department_rounded,
               description:
-                  'Subsurface extraction using shafts and tunnels to access deeper, high-grade deposits.',
+                  'Barge or ship-based generation units connected to the grid through coastal infrastructure.',
               bestFor:
-                  'Deep ore bodies and structurally controlled high-grade mineralization',
-              gradeRange: '0.2% - 20% U3O8',
+                  'Short-to-medium term power stability during supply gaps and peak demand periods',
+              gradeRange: 'Widely deployed transitional option',
               advantages: [
-                'Lower surface disturbance relative to open pit operations',
-                'Access to high-grade deep resources',
-                'Selective extraction improves ore control',
+                'Fast deployment compared with large onshore plants',
+                'Dispatchable power for baseload and balancing',
+                'Can be positioned near major load centers via ports',
               ],
               challenges: [
-                'Higher operating cost and stricter ventilation demands',
-                'Greater technical and safety complexity underground',
+                'Fuel price exposure and emissions profile',
+                'Contract and tariff structure must be carefully designed',
               ],
             ),
             const SizedBox(height: 10),
             const MiningMethodCard(
-              title: 'Heap Leaching',
-              icon: Icons.factory_rounded,
+              title: 'Floating Nuclear Power Units (FNPP / SMR-based)',
+              icon: Icons.energy_savings_leaf_rounded,
               description:
-                  'Crushed ore is stacked on lined pads and irrigated with leach solutions to recover uranium.',
+                  'Reactor systems on marine platforms designed for reliable low-carbon power near coastal demand centers.',
               bestFor:
-                  'Lower-grade and oxidized ore streams, including stockpiles',
-              gradeRange: '0.01% - 0.08% U3O8',
+                  'Countries needing stable non-fossil baseload and phased deployment close to ports',
+              gradeRange: 'Deployed in limited cases; expanding globally',
               advantages: [
-                'Lower processing cost for marginal ore economics',
-                'Flexible scale and reduced plant complexity',
+                'High reliability with low operational carbon emissions',
+                'Modular expansion path from smaller to larger capacity',
+                'Supports desalination, industrial heat, and grid stability',
               ],
               challenges: [
-                'Lower recovery rates and weather dependence',
-                'Long-cycle solution management and containment controls',
+                'Requires strong nuclear regulation and emergency readiness',
+                'Needs clear financing, waste strategy, and public trust',
               ],
             ),
             const SizedBox(height: 20),
             const Text(
-              'Uranium Occurrences',
+              'Where Floating Plants Are Implemented',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
             ),
             const SizedBox(height: 10),
             const UraniumOccurrenceCard(
-              title: 'Sandstone-Hosted Deposits',
+              title: 'Asia: Reservoir and Coastal Scale-Up',
               subtitle:
-                  'Uranium concentrated in permeable sandstone via groundwater movement and redox fronts.',
-              extraction: 'Primarily ISL, with selective conventional mining',
-              grade: '0.05% - 0.2% U3O8',
-              locations: ['Namibia', 'Kazakhstan', 'Wyoming', 'Niger'],
+                  'China and Singapore have demonstrated large floating solar deployments and rapid scale-up pathways.',
+              extraction: 'Floating solar and integrated coastal energy',
+              grade: 'Commercial and rapidly growing',
+              locations: ['China', 'Singapore', 'Japan'],
             ),
             const SizedBox(height: 10),
             const UraniumOccurrenceCard(
-              title: 'Aqueous Uranium Sources',
+              title: 'Europe: Floating Wind Leadership',
               subtitle:
-                  'Uranium dissolved in groundwater, process waters, and seawater requiring concentration steps.',
-              extraction: 'Ion exchange, adsorption, and membrane filtration',
-              grade: 'ppm-level to 100+ ppm',
-              locations: ['Groundwater systems', 'Process waters', 'Seawater'],
+                  'North Sea projects pioneered floating wind commercialization in deeper waters.',
+              extraction: 'Floating offshore wind',
+              grade: 'Early commercial operation',
+              locations: ['United Kingdom', 'Norway', 'Portugal'],
             ),
             const SizedBox(height: 10),
             const UraniumOccurrenceCard(
-              title: 'Unconformity-Related Deposits',
+              title: 'Africa: Fast-Track Powership Use',
               subtitle:
-                  'High-grade uranium associated with major geological boundaries and structural controls.',
-              extraction: 'Underground mining with intensive ore handling',
-              grade: '1% - 20% U3O8',
-              locations: ['Canada', 'Australia'],
+                  'Several countries have used floating thermal plants to close urgent supply gaps.',
+              extraction: 'Floating gas and thermal generation',
+              grade: 'Operational in multiple markets',
+              locations: ['Ghana', 'Mozambique', 'South Africa'],
             ),
             const SizedBox(height: 20),
             const Text(
-              'Mine-to-Concentrate Process',
+              'Namibia Deployment Path (Phased)',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
             ),
             const SizedBox(height: 10),
             const MiningProcessStepCard(
               index: 1,
-              title: 'Exploration and Resource Modeling',
+              title: 'Phase 1: Floating Solar on Dams',
               description:
-                  'Geological mapping, drilling, and orebody modeling define mine plans and economic boundaries.',
+                  'Start with Hardap and Naute-style dam opportunities to add fast renewable capacity while reducing evaporation losses.',
             ),
             const MiningProcessStepCard(
               index: 2,
-              title: 'Extraction',
+              title: 'Phase 2: Coastal Grid and Port Readiness',
               description:
-                  'Ore is mined by open pit, ISL, underground, or hybrid approaches based on depth and geology.',
+                  'Strengthen transmission corridors and port-side interconnection frameworks around Walvis Bay and nearby load centers.',
             ),
             const MiningProcessStepCard(
               index: 3,
-              title: 'Ore Preparation and Leaching',
+              title: 'Phase 3: Transitional Dispatchable Capacity',
               description:
-                  'Crushing and chemical leaching mobilize uranium for recovery and concentration.',
+                  'Use temporary floating thermal support only where needed to stabilize supply while long-term clean assets come online.',
             ),
             const MiningProcessStepCard(
               index: 4,
-              title: 'Recovery and Concentration',
+              title: 'Phase 4: Floating Nuclear Feasibility Program',
               description:
-                  'Ion exchange/solvent extraction and precipitation produce uranium concentrate (yellowcake).',
+                  'Run licensing, site screening, emergency planning, and financing studies for SMR/FNPP options at suitable coastal zones.',
             ),
             const MiningProcessStepCard(
               index: 5,
-              title: 'Tailings and Environmental Management',
+              title: 'Phase 5: Integrated Low-Carbon Coastal Hubs',
               description:
-                  'Tailings systems, water treatment, and rehabilitation plans protect workers, communities, and ecosystems.',
+                  'Combine floating generation, storage, desalination, and industrial demand to build resilient energy-water systems.',
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Safety and Governance Focus',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 10),
+            const MiningProcessStepCard(
+              index: 1,
+              title: 'Nuclear Regulatory Readiness',
+              description:
+                  'Establish clear licensing pathways, independent oversight, and transparent compliance reporting before deployment decisions.',
+            ),
+            const MiningProcessStepCard(
+              index: 2,
+              title: 'Marine Environmental Monitoring',
+              description:
+                  'Track thermal effects, biodiversity indicators, and water quality continuously around floating assets and anchor zones.',
+            ),
+            const MiningProcessStepCard(
+              index: 3,
+              title: 'Emergency Preparedness and Security',
+              description:
+                  'Adopt layered emergency response plans, regular drills, cyber controls, and maritime security protocols.',
+            ),
+            const MiningProcessStepCard(
+              index: 4,
+              title: 'Community Engagement and Skills',
+              description:
+                  'Build public trust through open consultation, local workforce training, and partnerships with universities and technical colleges.',
             ),
             const SizedBox(height: 6),
             const PortalStatusNotice(
               text:
-                  'Mining is now a dedicated native parity page. Next iteration can add interactive mine map layers, method comparison charts, and downloadable field reports.',
+                  'This page now tracks floating power technologies and Namibia implementation pathways. Next iteration can add an interactive site suitability map and scenario comparison dashboard.',
             ),
           ],
         ),

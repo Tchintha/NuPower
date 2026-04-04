@@ -15,14 +15,14 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   static const List<_SearchResult> _searchData = [
     _SearchResult(
-      title: 'Open Pit Mining',
+      title: 'Floating Solar (FPV)',
       description:
-          'Large-scale surface excavation method for shallow deposits.',
+          'Solar arrays deployed on reservoirs and dams for clean power.',
       pageTitle: 'Mining',
     ),
     _SearchResult(
-      title: 'In-Situ Leaching (ISL)',
-      description: 'Solution mining that dissolves uranium underground.',
+      title: 'Floating Wind',
+      description: 'Offshore floating turbines for deep-water wind resources.',
       pageTitle: 'Mining',
     ),
     _SearchResult(
@@ -32,7 +32,7 @@ class _HomePageState extends State<HomePage> {
     ),
     _SearchResult(
       title: 'Technology Report',
-      description: 'Overview of AI and automation in uranium mining.',
+      description: 'Overview of AI and decision support for floating plants.',
       pageTitle: 'Technology',
     ),
     _SearchResult(
@@ -47,7 +47,7 @@ class _HomePageState extends State<HomePage> {
     ),
     _SearchResult(
       title: 'NuChat Assistant',
-      description: 'AI-powered assistant for all your uranium questions.',
+      description: 'AI-powered assistant for floating energy and safety questions.',
       pageTitle: 'NuChat',
     ),
   ];
@@ -101,7 +101,7 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Interactive Mine Map',
+                'Interactive Site Map',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 22,
@@ -110,7 +110,7 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(height: 8),
               const Text(
-                'Erongo and Hardap uranium zones with mine markers.',
+                'Namibian coastal and dam locations with floating-energy markers.',
                 style: TextStyle(color: Color(0xFFB8CED5)),
               ),
               const SizedBox(height: 14),
@@ -129,17 +129,17 @@ class _HomePageState extends State<HomePage> {
                     Positioned(
                       left: 26,
                       top: 52,
-                      child: PortalMapPin(label: 'Rossing'),
+                      child: PortalMapPin(label: 'Walvis Bay'),
                     ),
                     Positioned(
                       right: 30,
                       top: 38,
-                      child: PortalMapPin(label: 'Husab'),
+                      child: PortalMapPin(label: 'Luderitz'),
                     ),
                     Positioned(
                       left: 86,
                       bottom: 34,
-                      child: PortalMapPin(label: 'Langer Heinrich'),
+                      child: PortalMapPin(label: 'Hardap Dam'),
                     ),
                   ],
                 ),
@@ -232,7 +232,7 @@ class _HomePageState extends State<HomePage> {
                             border: Border.all(color: const Color(0x5515D9AA)),
                           ),
                           child: const Text(
-                            'Namibia Uranium Portal',
+                            'Namibia Floating Energy Portal',
                             style: TextStyle(
                               color: Color(0xFFE9F7F4),
                               fontSize: 12,
@@ -251,7 +251,7 @@ class _HomePageState extends State<HomePage> {
                             children: const [
                               TextSpan(text: 'Namibia\'s\n'),
                               TextSpan(
-                                text: 'Uranium',
+                                text: 'Floating Energy',
                                 style: TextStyle(
                                     color: PortalColors.brandHighlight),
                               ),
@@ -261,7 +261,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(height: 14),
                         const Text(
-                          'Discover how Namibia\'s uranium resources power the world while building a sustainable future. Explore interactive maps, mining methods, and the journey from mine to reactor.',
+                          'Discover floating solar, offshore wind, and floating nuclear pathways for Namibia. Explore implementation examples, deployment options, and safety-focused planning.',
                           style: TextStyle(
                             color: PortalColors.textSoftLight,
                             height: 1.45,
@@ -315,7 +315,7 @@ class _HomePageState extends State<HomePage> {
             TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search mining methods, technologies, education...',
+                hintText: 'Search floating technologies, safety, and deployment...',
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _searchController.text.isEmpty
                     ? null
@@ -358,13 +358,13 @@ class _HomePageState extends State<HomePage> {
             ],
             const SizedBox(height: 28),
             Text(
-              'Understanding Namibian Uranium',
+              'Understanding Floating Energy for Namibia',
               style: textTheme.headlineSmall
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
             const Text(
-              'From desert deposits to global energy security. Explore the full journey through interactive education and real-world data.',
+              'From dam-based floating solar to long-term floating nuclear options. Explore practical pathways with local relevance and global context.',
               style: TextStyle(height: 1.45, color: PortalColors.textSoftDark),
             ),
             const SizedBox(height: 16),
@@ -382,23 +382,23 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     _EnhancedFeatureCard(
                       icon: Icons.place_rounded,
-                      title: 'Strategic Locations',
+                      title: 'Strategic Sites',
                       description:
-                          'Major uranium deposits across Erongo and Hardap regions.',
+                          'Walvis Bay, Luderitz, and dam locations for phased rollout.',
                       onTap: () => widget.onNavigateByTitle?.call('Mining'),
                     ),
                     _EnhancedFeatureCard(
-                      icon: Icons.construction_rounded,
-                      title: 'Mining Methods',
+                      icon: Icons.hub_rounded,
+                      title: 'Technology Types',
                       description:
-                          'Open pit, underground, and in-situ recovery techniques.',
+                          'Floating solar, floating wind, powership, and floating nuclear.',
                       onTap: () => widget.onNavigateByTitle?.call('Mining'),
                     ),
                     _EnhancedFeatureCard(
                       icon: Icons.bolt_rounded,
-                      title: 'Clean Energy',
+                      title: 'Energy Security',
                       description:
-                          'Uranium\'s role in carbon-free electricity generation.',
+                          'Reliable baseload and flexible generation planning options.',
                       onTap: () => widget.onNavigateByTitle?.call('Education'),
                     ),
                     _EnhancedFeatureCard(
@@ -410,16 +410,16 @@ class _HomePageState extends State<HomePage> {
                     ),
                     _EnhancedFeatureCard(
                       icon: Icons.people_alt_rounded,
-                      title: 'Community Impact',
+                      title: 'Skills and Jobs',
                       description:
-                          'Jobs, skills development, and local community investment.',
+                          'Workforce development for marine, power, and nuclear safety roles.',
                       onTap: () => widget.onNavigateByTitle?.call('Mining'),
                     ),
                     _EnhancedFeatureCard(
                       icon: Icons.trending_up_rounded,
-                      title: 'Economic Growth',
+                      title: 'Economic Pathways',
                       description:
-                          'Uranium contribution to Namibia\'s economic development.',
+                          'Cost, resilience, and long-term competitiveness considerations.',
                       onTap: () => widget.onNavigateByTitle?.call('Market'),
                     ),
                   ],
@@ -438,7 +438,7 @@ class _HomePageState extends State<HomePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Quick Facts About Namibian Uranium',
+                    'Quick Facts About Floating Power',
                     style: textTheme.titleLarge?.copyWith(
                       color: PortalColors.quickFactsText,
                       fontWeight: FontWeight.w900,
@@ -456,14 +456,10 @@ class _HomePageState extends State<HomePage> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     children: const [
-                      PortalFactTile(
-                          value: '1976', label: 'First uranium production'),
-                      PortalFactTile(
-                          value: '3', label: 'Major operating mines'),
-                      PortalFactTile(
-                          value: '5,000+', label: 'Direct jobs created'),
-                      PortalFactTile(
-                          value: '15,000+', label: 'Indirect jobs supported'),
+                      PortalFactTile(value: '4', label: 'Floating technology types'),
+                      PortalFactTile(value: '3', label: 'Namibia priority locations'),
+                      PortalFactTile(value: '2', label: 'Near-term options (dam + coastal)'),
+                      PortalFactTile(value: '1', label: 'Long-term nuclear pathway'),
                     ],
                   ),
                 ],
@@ -493,10 +489,10 @@ class _HeroStatsGrid extends StatelessWidget {
       childAspectRatio: 2.25,
       children: const [
         PortalHeroStatCard(
-            value: '#3', label: 'World\'s largest uranium producer'),
+            value: '24/7', label: 'Baseload potential with floating nuclear'),
         PortalHeroStatCard(
-            value: '11-12%', label: 'Global uranium supply from Namibia'),
-        PortalHeroStatCard(value: '49+', label: 'Years of mining experience'),
+            value: '4', label: 'Floating power technology families'),
+        PortalHeroStatCard(value: '3', label: 'Priority deployment zones in Namibia'),
       ],
     );
   }
