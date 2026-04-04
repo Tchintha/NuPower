@@ -47,7 +47,8 @@ class _HomePageState extends State<HomePage> {
     ),
     _SearchResult(
       title: 'NuChat Assistant',
-      description: 'AI-powered assistant for floating energy and safety questions.',
+      description:
+          'AI-powered assistant for floating energy and safety questions.',
       pageTitle: 'NuChat',
     ),
   ];
@@ -465,7 +466,8 @@ class _HomePageState extends State<HomePage> {
             TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search floating technologies, safety, and deployment...',
+                hintText:
+                    'Search floating technologies, safety, and deployment...',
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _searchController.text.isEmpty
                     ? null
@@ -523,7 +525,8 @@ class _HomePageState extends State<HomePage> {
               duration: const Duration(milliseconds: 500),
               children: [
                 GridView.count(
-                  crossAxisCount: MediaQuery.of(context).size.width >= 760 ? 3 : 2,
+                  crossAxisCount:
+                      MediaQuery.of(context).size.width >= 760 ? 3 : 2,
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
                   childAspectRatio: 1.15,
@@ -616,12 +619,21 @@ class _HomePageState extends State<HomePage> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     children: const [
-                      PortalFactTile(value: '4', label: 'Floating technology types'),
-                      PortalFactTile(value: '3', label: 'Namibia priority locations'),
-                      PortalFactTile(value: '2', label: 'Near-term options (dam + coastal)'),
-                      PortalFactTile(value: '1', label: 'Long-term nuclear pathway'),
-                      PortalFactTile(value: '24/7', label: 'Baseload potential (floating nuclear)'),
-                      PortalFactTile(value: 'High', label: 'Coastal wind resource potential'),
+                      PortalFactTile(
+                          value: '4', label: 'Floating technology types'),
+                      PortalFactTile(
+                          value: '3', label: 'Namibia priority locations'),
+                      PortalFactTile(
+                          value: '2',
+                          label: 'Near-term options (dam + coastal)'),
+                      PortalFactTile(
+                          value: '1', label: 'Long-term nuclear pathway'),
+                      PortalFactTile(
+                          value: '24/7',
+                          label: 'Baseload potential (floating nuclear)'),
+                      PortalFactTile(
+                          value: 'High',
+                          label: 'Coastal wind resource potential'),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -763,7 +775,6 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-
 class _HeroStatsGrid extends StatelessWidget {
   const _HeroStatsGrid();
 
@@ -781,7 +792,8 @@ class _HeroStatsGrid extends StatelessWidget {
             value: '24/7', label: 'Baseload potential with floating nuclear'),
         PortalHeroStatCard(
             value: '4', label: 'Floating power technology families'),
-        PortalHeroStatCard(value: '3', label: 'Priority deployment zones in Namibia'),
+        PortalHeroStatCard(
+            value: '3', label: 'Priority deployment zones in Namibia'),
       ],
     );
   }
@@ -821,15 +833,16 @@ class _EnhancedFeatureCardState extends State<_EnhancedFeatureCard> {
   Widget build(BuildContext context) {
     return InteractiveCard(
       elevation: 6,
-      backgroundColor: Colors.white,
-      onTap: widget.onTap ?? () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Learn more about ${widget.title}'),
-            duration: const Duration(milliseconds: 800),
-          ),
-        );
-      },
+      backgroundColor: const Color(0xFF102D37),
+      onTap: widget.onTap ??
+          () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Learn more about ${widget.title}'),
+                duration: const Duration(milliseconds: 800),
+              ),
+            );
+          },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -845,7 +858,11 @@ class _EnhancedFeatureCardState extends State<_EnhancedFeatureCard> {
           const SizedBox(height: 10),
           Text(
             widget.title,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 14,
+              color: Colors.white,
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -854,7 +871,7 @@ class _EnhancedFeatureCardState extends State<_EnhancedFeatureCard> {
             child: Text(
               widget.description,
               style: const TextStyle(
-                color: PortalColors.textSoft,
+                color: PortalColors.textSoftLight,
                 fontSize: 11.5,
                 height: 1.3,
               ),
@@ -936,14 +953,18 @@ class _MapCompareRow extends StatelessWidget {
           Expanded(
             child: Text(
               tech,
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                  color: Colors.white, fontWeight: FontWeight.w700),
             ),
           ),
-          Text(speed, style: const TextStyle(color: Color(0xFFCFE6EC), fontSize: 12)),
+          Text(speed,
+              style: const TextStyle(color: Color(0xFFCFE6EC), fontSize: 12)),
           const SizedBox(width: 10),
-          Text(reliability, style: const TextStyle(color: Color(0xFFCFE6EC), fontSize: 12)),
+          Text(reliability,
+              style: const TextStyle(color: Color(0xFFCFE6EC), fontSize: 12)),
           const SizedBox(width: 10),
-          Text(fit, style: const TextStyle(color: Color(0xFFCFE6EC), fontSize: 12)),
+          Text(fit,
+              style: const TextStyle(color: Color(0xFFCFE6EC), fontSize: 12)),
         ],
       ),
     );
@@ -1005,9 +1026,13 @@ class _ComparisonInfoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+          Text(title,
+              style:
+                  const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           const SizedBox(height: 6),
-          Text(summary, style: const TextStyle(height: 1.35, color: PortalColors.textSoft)),
+          Text(summary,
+              style:
+                  const TextStyle(height: 1.35, color: PortalColors.textSoft)),
           const SizedBox(height: 8),
           Container(
             width: double.infinity,
@@ -1058,7 +1083,8 @@ class _OpportunityRiskCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: color),
+            style: TextStyle(
+                fontWeight: FontWeight.w800, fontSize: 16, color: color),
           ),
           const SizedBox(height: 8),
           for (final point in points)
@@ -1071,13 +1097,15 @@ class _OpportunityRiskCard extends StatelessWidget {
                     margin: const EdgeInsets.only(top: 6),
                     width: 6,
                     height: 6,
-                    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                    decoration:
+                        BoxDecoration(color: color, shape: BoxShape.circle),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       point,
-                      style: const TextStyle(height: 1.35, color: PortalColors.textSoft),
+                      style: const TextStyle(
+                          height: 1.35, color: PortalColors.textSoft),
                     ),
                   ),
                 ],
@@ -1128,7 +1156,8 @@ class _PhaseStepCard extends StatelessWidget {
           Expanded(
             child: Text(
               action,
-              style: const TextStyle(height: 1.35, color: PortalColors.textSoft),
+              style:
+                  const TextStyle(height: 1.35, color: PortalColors.textSoft),
             ),
           ),
         ],
@@ -1217,7 +1246,8 @@ class _ConceptImageCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -1249,7 +1279,8 @@ class IntroPage extends StatelessWidget {
         title: const Text('Introduction to Floating Power'),
       ),
       body: Container(
-        decoration: const BoxDecoration(gradient: PortalGradients.pageBackground),
+        decoration:
+            const BoxDecoration(gradient: PortalGradients.pageBackground),
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [

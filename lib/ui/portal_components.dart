@@ -130,9 +130,9 @@ class PortalHeroStatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0x1FFFFFFF),
+        color: const Color(0xAA0D232C),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0x40FFFFFF)),
+        border: Border.all(color: const Color(0x4D8CF0D3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -615,7 +615,7 @@ class _AnimatedMetricCardState extends State<AnimatedMetricCard>
               const SizedBox(height: 4),
               Text(
                 widget.label,
-                style: TextStyle(
+                style: const TextStyle(
                   color: PortalColors.textSoft,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

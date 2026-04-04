@@ -19,27 +19,33 @@ class _ContactPageState extends State<ContactPage> {
   final teamMembers = const [
     _TeamMember(
       name: 'Meduletu Kamati',
-      role: 'Co-Founder',
+      role: 'Co-founder',
       email: 'meduletu.kamati@gmail.com',
-      organisation: 'Geotech Hackers',
+      organisation: 'Tech Hackers',
     ),
     _TeamMember(
-      name: 'Rutendo Madenyika',
-      role: 'Co-Founder',
-      email: 'missruru06@gmail.com',
-      organisation: 'Geotech Hackers',
+      name: 'Ra\'hab Mukirai',
+      role: 'Co-founder',
+      email: 'rahabmukirai@gmail.com',
+      organisation: 'Tech Hacker',
     ),
     _TeamMember(
-      name: 'Erastus Katanga',
-      role: 'Co-Founder',
-      email: 'gamefreak148d@gmail.com',
-      organisation: 'Geotech Hackers',
+      name: 'Tchintha Mkandawire',
+      role: 'Co-founder',
+      email: 'tchinthamk@gmail.com',
+      organisation: 'Tech Hacker',
     ),
     _TeamMember(
-      name: 'Simaneka Antindi',
-      role: 'Co-Founder',
-      email: 'simaneka.a.03@gmail.com',
-      organisation: 'Geotech Hackers',
+      name: 'Foibe Eriki',
+      role: 'Co-founder',
+      email: 'erikifoibe@gmail.com',
+      organisation: 'Tech Hacker',
+    ),
+    _TeamMember(
+      name: 'Panashe Mushaninga',
+      role: 'Co-founder',
+      email: 'pbmushaninga@gmail.com',
+      organisation: 'Tech Hacker',
     ),
   ];
 
