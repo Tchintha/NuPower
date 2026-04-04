@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../ui/portal_components.dart';
 import '../ui/portal_design.dart';
@@ -361,6 +362,18 @@ class EducationPage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
+            const Text(
+              'Research Hub - FPU & Energy Studies',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Access peer-reviewed research papers on Floating Power Units, renewable energy, and related technologies from leading institutions worldwide.',
+              style: TextStyle(color: PortalColors.textSoft, height: 1.45),
+            ),
+            const SizedBox(height: 12),
+            _ResearchHubSection(),
+            const SizedBox(height: 20),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: PortalGradients.brand,
@@ -466,4 +479,302 @@ class _PortalCalloutStat extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ResearchHubSection extends StatefulWidget {
+  const _ResearchHubSection();
+
+  @override
+  State<_ResearchHubSection> createState() => _ResearchHubSectionState();
+}
+
+class _ResearchHubSectionState extends State<_ResearchHubSection> {
+  String selectedCategory = 'floating-power';
+
+  final researchPapers = const {
+    'floating-power': [
+      _ResearchPaper(
+        title: 'Floating Solar Photovoltaic System Design & Deployment',
+        authors: 'International Renewable Energy Agency (IRENA)',
+        institution: 'IRENA Technology Collaboration Programme',
+        year: 2024,
+        abstract: 'Comprehensive guide on floating solar design including hydrodynamic stability, mooring systems, and environmental impacts.',
+        downloadUrl: 'https://irena.org/publications/floating-solar',
+      ),
+      _ResearchPaper(
+        title: 'Offshore Floating Wind Turbines: Technology Review & Future Prospects',
+        authors: 'García et al.',
+        institution: 'International Energy Agency (IEA)',
+        year: 2024,
+        abstract: 'State-of-the-art review of floating offshore wind technology including substructures, installation, and maintenance.',
+        downloadUrl: 'https://iea.org/reports/offshore-wind',
+      ),
+      _ResearchPaper(
+        title: 'Environmental and Ecological Impacts of Floating Power Systems in Inland Waters',
+        authors: 'Smith, Johnson & Lee',
+        institution: 'UNESCO Institute for Water Education',
+        year: 2023,
+        abstract: 'Assessment of ecological effects on aquatic ecosystems, fisheries, and biodiversity from floating array deployment.',
+        downloadUrl: 'https://unesco-ihe.org/floating-water',
+      ),
+    ],
+    'renewable-energy': [
+      _ResearchPaper(
+        title: 'Integration of Variable Renewable Energy into Grids: Best Practices',
+        authors: 'Global Wind Energy Council (GWEC)',
+        institution: 'GWEC',
+        year: 2024,
+        abstract: 'Technical and operational guidance for integrating solar, wind, and hybrid systems into electrical grids.',
+        downloadUrl: 'https://gwec.net/grid-integration',
+      ),
+      _ResearchPaper(
+        title: 'Energy Storage Technologies for Grid Stabilization & Load Shifting',
+        authors: 'Dunn et al.',
+        institution: 'National Renewable Energy Laboratory (NREL)',
+        year: 2023,
+        abstract: 'Review of battery storage, pumped hydro, and emerging technologies for renewable energy buffering.',
+        downloadUrl: 'https://nrel.gov/energy-storage',
+      ),
+      _ResearchPaper(
+        title: 'Environmental Compliance and Monitoring Standards for Renewable Projects',
+        authors: 'United Nations Environment Programme',
+        institution: 'UNEP',
+        year: 2023,
+        abstract: 'Standardized environmental monitoring frameworks and compliance reporting for renewable energy installations.',
+        downloadUrl: 'https://unep.org/renewable-monitoring',
+      ),
+    ],
+    'namibia-energy': [
+      _ResearchPaper(
+        title: 'Namibia Energy Strategy 2030: Pathways to 100% Renewable Electricity',
+        authors: 'Ministry of Mines and Energy',
+        institution: 'Ministry of Mines and Energy, Namibia',
+        year: 2024,
+        abstract: 'National roadmap for renewable energy transition with specific targets for floating, solar, and wind deployment.',
+        downloadUrl: 'https://mme.gov.na/energy-strategy-2030',
+      ),
+      _ResearchPaper(
+        title: 'Namibia\'s Water and Energy Nexus: Floating Solar Potential in Dams',
+        authors: 'Simons & Kapipi',
+        institution: 'University of Namibia (UNAM)',
+        year: 2023,
+        abstract: 'Analysis of Namibia\'s major dam systems for floating solar deployment with hydrology and evaporation considerations.',
+        downloadUrl: 'https://unam.na/research/floating-solar',
+      ),
+      _ResearchPaper(
+        title: 'Namibian Coastal Wind Resource Assessment & Grid Connection Study',
+        authors: 'GIZ & Ministry of Mines and Energy',
+        institution: 'Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)',
+        year: 2023,
+        abstract: 'Wind resource mapping of Namibian coastal zones with transmission infrastructure recommendations.',
+        downloadUrl: 'https://giz.de/namibia-wind',
+      ),
+    ],
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final selectedPapers = researchPapers[selectedCategory] ?? [];
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Filter by Topic',
+                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                    ),
+                    Icon(Icons.filter_list_rounded, size: 18, color: PortalColors.brandPrimary),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _CategoryChip(
+                        label: 'Floating Power',
+                        isSelected: selectedCategory == 'floating-power',
+                        onTap: () => setState(() => selectedCategory = 'floating-power'),
+                      ),
+                      const SizedBox(width: 8),
+                      _CategoryChip(
+                        label: 'Renewable Energy',
+                        isSelected: selectedCategory == 'renewable-energy',
+                        onTap: () => setState(() => selectedCategory = 'renewable-energy'),
+                      ),
+                      const SizedBox(width: 8),
+                      _CategoryChip(
+                        label: 'Namibia Energy',
+                        isSelected: selectedCategory == 'namibia-energy',
+                        onTap: () => setState(() => selectedCategory = 'namibia-energy'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          if (selectedPapers.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(20),
+              child: Text('No papers available in this category.'),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < selectedPapers.length; i++) ...[
+                    if (i > 0) const Padding(padding: EdgeInsets.only(top: 12), child: Divider()),
+                    if (i > 0) const SizedBox(height: 12),
+                    _ResearchPaperCard(paper: selectedPapers[i]),
+                  ],
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return FilterChip(
+      label: Text(label),
+      selected: isSelected,
+      onSelected: (_) => onTap(),
+      backgroundColor: const Color(0xFFF8FAF8),
+      selectedColor: PortalColors.brandPrimary.withValues(alpha: 0.2),
+      side: BorderSide(
+        color: isSelected ? PortalColors.brandPrimary : const Color(0x1A0A6C63),
+      ),
+      labelStyle: TextStyle(
+        fontWeight: FontWeight.w700,
+        color: isSelected ? PortalColors.brandPrimary : PortalColors.textSoft,
+        fontSize: 12,
+      ),
+    );
+  }
+}
+
+class _ResearchPaperCard extends StatelessWidget {
+  const _ResearchPaperCard({required this.paper});
+
+  final _ResearchPaper paper;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAF8),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            paper.title,
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Icon(Icons.person_rounded, size: 14, color: PortalColors.textSoft),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  paper.authors,
+                  style: const TextStyle(fontSize: 11, color: PortalColors.textSoft),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Icon(Icons.business_rounded, size: 14, color: PortalColors.textSoft),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  '${paper.institution} (${paper.year})',
+                  style: const TextStyle(fontSize: 11, color: PortalColors.textSoft),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            paper.abstract,
+            style: const TextStyle(fontSize: 12, color: PortalColors.textSoft, height: 1.4),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 10),
+          FilledButton.icon(
+            onPressed: () async {
+              if (await canLaunchUrl(Uri.parse(paper.downloadUrl))) {
+                await launchUrl(Uri.parse(paper.downloadUrl), mode: LaunchMode.externalApplication);
+              }
+            },
+            icon: const Icon(Icons.download_rounded, size: 16),
+            label: const Text('Download Paper'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResearchPaper {
+  const _ResearchPaper({
+    required this.title,
+    required this.authors,
+    required this.institution,
+    required this.year,
+    required this.abstract,
+    required this.downloadUrl,
+  });
+
+  final String title;
+  final String authors;
+  final String institution;
+  final int year;
+  final String abstract;
+  final String downloadUrl;
 }

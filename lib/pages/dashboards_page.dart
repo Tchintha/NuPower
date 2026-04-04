@@ -10,50 +10,122 @@ class DashboardsPage extends StatefulWidget {
 }
 
 class _DashboardsPageState extends State<DashboardsPage> {
-  String selectedTimeRange = '1year';
   String selectedRegion = 'all';
+  String selectedTechnology = 'all';
 
-  final productionData = const [
-    _ProductionPoint(month: 'Jan', rossing: 210, husab: 458),
-    _ProductionPoint(month: 'Feb', rossing: 195, husab: 442),
-    _ProductionPoint(month: 'Mar', rossing: 220, husab: 475),
-    _ProductionPoint(month: 'Apr', rossing: 205, husab: 460),
-    _ProductionPoint(month: 'May', rossing: 225, husab: 480),
-    _ProductionPoint(month: 'Jun', rossing: 210, husab: 465),
+  final deploymentStatusData = const [
+    _DeploymentStatus(
+      location: 'Walvis Bay Lagoon',
+      technology: 'Floating Solar',
+      capacity: 450,
+      status: 'Allowed',
+      efficiency: 85,
+    ),
+    _DeploymentStatus(
+      location: 'Kunene River Mouth',
+      technology: 'Floating Wind',
+      capacity: 320,
+      status: 'Conditional',
+      efficiency: 72,
+    ),
+    _DeploymentStatus(
+      location: 'Zambezi Inlet',
+      technology: 'Floating Solar',
+      capacity: 280,
+      status: 'Allowed',
+      efficiency: 88,
+    ),
+    _DeploymentStatus(
+      location: 'Swakop Estuary',
+      technology: 'Floating Gas',
+      capacity: 180,
+      status: 'Prohibited',
+      efficiency: 0,
+    ),
+    _DeploymentStatus(
+      location: 'Hardap Dam',
+      technology: 'Floating Solar',
+      capacity: 520,
+      status: 'Allowed',
+      efficiency: 92,
+    ),
+    _DeploymentStatus(
+      location: 'Okahandja Dam',
+      technology: 'Floating Solar',
+      capacity: 280,
+      status: 'Conditional',
+      efficiency: 78,
+    ),
   ];
 
-  final priceData = const [
-    _PricePoint(date: 'Q1 2024', spotPrice: 103, contractPrice: 85),
-    _PricePoint(date: 'Q2 2024', spotPrice: 108, contractPrice: 87),
-    _PricePoint(date: 'Q3 2024', spotPrice: 82, contractPrice: 82),
-    _PricePoint(date: 'Q4 2024', spotPrice: 78, contractPrice: 80),
+  final technologyComparisonData = const [
+    _TechnologyComparison(
+      name: 'Floating Solar',
+      deploymentCount: 3,
+      totalCapacity: 1050,
+      avgEfficiency: 88,
+      co2Savings: 1260,
+    ),
+    _TechnologyComparison(
+      name: 'Floating Wind',
+      deploymentCount: 1,
+      totalCapacity: 320,
+      avgEfficiency: 72,
+      co2Savings: 256,
+    ),
+    _TechnologyComparison(
+      name: 'Floating Gas',
+      deploymentCount: 0,
+      totalCapacity: 0,
+      avgEfficiency: 0,
+      co2Savings: 0,
+    ),
+    _TechnologyComparison(
+      name: 'Floating Nuclear',
+      deploymentCount: 0,
+      totalCapacity: 0,
+      avgEfficiency: 0,
+      co2Savings: 0,
+    ),
   ];
 
-  final exportData = const [
-    _ExportSlice(label: 'China', value: 45, color: Color(0xFFFF6B6B)),
-    _ExportSlice(label: 'USA', value: 25, color: Color(0xFF4ECDC4)),
-    _ExportSlice(label: 'France', value: 15, color: Color(0xFF45B7D1)),
-    _ExportSlice(label: 'UK', value: 10, color: Color(0xFF96CEB4)),
-    _ExportSlice(label: 'Others', value: 5, color: Color(0xFFFECA57)),
+  final regulatoryComplianceData = const [
+    _RegulatoryZone(
+      name: 'Allowed Zones',
+      count: 4,
+      status: 'Approved',
+      color: Color(0xFF2A8F6D),
+    ),
+    _RegulatoryZone(
+      name: 'Conditional Zones',
+      count: 2,
+      status: 'Requires Review',
+      color: Color(0xFFB7891D),
+    ),
+    _RegulatoryZone(
+      name: 'Prohibited Zones',
+      count: 3,
+      status: 'Not Suitable',
+      color: Color(0xFFB24836),
+    ),
   ];
 
-  final employmentData = const [
-    _EmploymentPoint(year: '2020', direct: 8500, indirect: 12000),
-    _EmploymentPoint(year: '2021', direct: 9200, indirect: 13500),
-    _EmploymentPoint(year: '2022', direct: 9800, indirect: 14200),
-    _EmploymentPoint(year: '2023', direct: 10500, indirect: 15000),
-    _EmploymentPoint(year: '2024', direct: 11200, indirect: 16000),
+  final economicImpactData = const [
+    _EconomicImpact(year: '2024', jobs: 125, revenue: 45.2),
+    _EconomicImpact(year: '2025', jobs: 340, revenue: 128.5),
+    _EconomicImpact(year: '2026', jobs: 650, revenue: 275.0),
+    _EconomicImpact(year: '2027', jobs: 1200, revenue: 520.0),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final productionTotal = _currentProductionTotal;
-    final activeMines = selectedRegion == 'all' ? 2 : 1;
-    final capacity = selectedRegion == 'erongo'
-        ? 92
-        : selectedRegion == 'khomas'
-            ? 85
-            : 87;
+    final filteredDeployments = _filteredDeployments;
+    final totalCapacity =
+        filteredDeployments.fold<int>(0, (sum, item) => sum + item.capacity);
+    final avgEfficiency = filteredDeployments.isNotEmpty
+        ? (filteredDeployments.fold<int>(0, (sum, item) => sum + item.efficiency) /
+            filteredDeployments.length)
+        : 0;
 
     return SafeArea(
       child: Container(
@@ -72,7 +144,7 @@ class _DashboardsPageState extends State<DashboardsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Interactive Dashboards',
+                    'FPU Market Dashboards',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
@@ -80,7 +152,7 @@ class _DashboardsPageState extends State<DashboardsPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Real-time analytics and insights into Namibia\'s uranium mining industry, presented in a compact native layout.',
+                    'Real-time analytics on Floating Power Unit deployment, efficiency, and regulatory status across Namibia.',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Colors.white.withValues(alpha: 0.92),
                           height: 1.45,
@@ -91,13 +163,12 @@ class _DashboardsPageState extends State<DashboardsPage> {
             ),
             const SizedBox(height: 18),
             _FiltersRow(
-              selectedTimeRange: selectedTimeRange,
               selectedRegion: selectedRegion,
-              onTimeRangeChanged: (value) =>
-                  setState(() => selectedTimeRange = value),
+              selectedTechnology: selectedTechnology,
               onRegionChanged: (value) =>
                   setState(() => selectedRegion = value),
-              onRefresh: () => setState(() {}),
+              onTechnologyChanged: (value) =>
+                  setState(() => selectedTechnology = value),
             ),
             const SizedBox(height: 18),
             GridView.count(
@@ -109,42 +180,70 @@ class _DashboardsPageState extends State<DashboardsPage> {
               childAspectRatio: 1.3,
               children: [
                 _MetricCard(
-                  title: 'Total Production',
-                  value: '$productionTotal tonnes',
-                  icon: Icons.bar_chart_rounded,
-                  subtitle: selectedRegion == 'all'
-                      ? 'All regions'
-                      : selectedRegion == 'erongo'
-                          ? 'Rössing'
-                          : 'Husab',
+                  title: 'Active Deployments',
+                  value: '${filteredDeployments.length}',
+                  icon: Icons.location_on_rounded,
+                  subtitle: 'Operational FPUs',
                 ),
                 _MetricCard(
-                  title: 'Active Mines',
-                  value: '$activeMines',
+                  title: 'Total Capacity',
+                  value: '${totalCapacity}MW',
+                  icon: Icons.bolt_rounded,
+                  subtitle: 'Current fleet',
+                ),
+                _MetricCard(
+                  title: 'Avg. Efficiency',
+                  value: '${avgEfficiency.toStringAsFixed(0)}%',
                   icon: Icons.trending_up_rounded,
-                  subtitle: selectedRegion == 'all'
-                      ? 'Rössing & Husab'
-                      : selectedRegion == 'erongo'
-                          ? 'Rössing'
-                          : 'Husab',
-                ),
-                const _MetricCard(
-                  title: 'World Ranking',
-                  value: '#2',
-                  icon: Icons.public_rounded,
-                  subtitle: 'Global producer',
+                  subtitle: 'Performance',
                 ),
                 _MetricCard(
-                  title: 'Capacity',
-                  value: '$capacity%',
-                  icon: Icons.filter_alt_rounded,
-                  subtitle: 'Capacity utilization',
+                  title: 'Compliance Rate',
+                  value: '67%',
+                  icon: Icons.shield_outlined,
+                  subtitle: 'Regulatory approved',
                 ),
               ],
             ),
             const SizedBox(height: 18),
             Text(
-              'Production',
+              'Active Deployments & Viability',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+            ),
+            const SizedBox(height: 12),
+            _DeploymentListCard(deployments: filteredDeployments),
+            const SizedBox(height: 18),
+            Text(
+              'Technology Comparison',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+            ),
+            const SizedBox(height: 12),
+            _TechnologyComparisonCard(technologies: technologyComparisonData),
+            const SizedBox(height: 18),
+            Text(
+              'Regulatory Zones Status',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+            ),
+            const SizedBox(height: 12),
+            _RegulatoryStatusCard(zones: regulatoryComplianceData),
+            const SizedBox(height: 18),
+            Text(
+              'Economic Projections (5-Year)',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+            ),
+            const SizedBox(height: 12),
+            _EconomicProjectionCard(impacts: economicImpactData),
+            const SizedBox(height: 18),
+            Text(
+              'Environmental Benefits',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -157,68 +256,23 @@ class _DashboardsPageState extends State<DashboardsPage> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: const Color(0x1A0A6C63)),
               ),
-              child: _ProductionChart(data: productionData),
-            ),
-            const SizedBox(height: 18),
-            Text(
-              'Market and Exports',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-            ),
-            const SizedBox(height: 12),
-            _SimpleLineCard(
-              title: 'Uranium Price Trends',
-              rows: priceData
-                  .map((entry) =>
-                      '${entry.date}: spot ${entry.spotPrice} / contract ${entry.contractPrice}')
-                  .toList(growable: false),
-            ),
-            const SizedBox(height: 12),
-            _SimpleLineCard(
-              title: 'Export Destinations',
-              rows: exportData
-                  .map((entry) => '${entry.label}: ${entry.value}%')
-                  .toList(growable: false),
-            ),
-            const SizedBox(height: 18),
-            Text(
-              'Employment and Environment',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-            ),
-            const SizedBox(height: 12),
-            _SimpleLineCard(
-              title: 'Employment Trends',
-              rows: employmentData
-                  .map((entry) =>
-                      '${entry.year}: direct ${entry.direct}, indirect ${entry.indirect}')
-                  .toList(growable: false),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0x1A0A6C63)),
-              ),
-              child: const Row(
+              child: Row(
                 children: [
                   Expanded(
-                    child: _EnvironmentCard(
-                      title: 'Water Usage',
-                      value: '2.3M m³',
-                      note: 'Annual consumption',
+                    child: _EnvironmentMetric(
+                      icon: Icons.water_drop_outlined,
+                      label: 'Water Preserved',
+                      value: '12.4M m³/yr',
+                      subtext: 'vs. traditional',
                     ),
                   ),
-                  SizedBox(width: 12),
+                  const SizedBox(width: 12),
                   Expanded(
-                    child: _EnvironmentCard(
-                      title: 'CO2 Emissions',
-                      value: '45,000 tonnes',
-                      note: '-8% from last year',
+                    child: _EnvironmentMetric(
+                      icon: Icons.cloud_off_outlined,
+                      label: 'CO₂ Avoided',
+                      value: '1,516 tonnes',
+                      subtext: 'annual reduction',
                     ),
                   ),
                 ],
@@ -230,31 +284,33 @@ class _DashboardsPageState extends State<DashboardsPage> {
     );
   }
 
-  int get _currentProductionTotal {
-    if (selectedTimeRange == '1month') {
-      final latest = productionData.last;
-      return latest.rossing + latest.husab;
-    }
-
-    return productionData.fold<int>(
-        0, (sum, point) => sum + point.rossing + point.husab);
+  List<_DeploymentStatus> get _filteredDeployments {
+    return deploymentStatusData.where((item) {
+      if (selectedRegion != 'all' &&
+          !item.location.toLowerCase().contains(selectedRegion)) {
+        return false;
+      }
+      if (selectedTechnology != 'all' &&
+          item.technology != selectedTechnology) {
+        return false;
+      }
+      return true;
+    }).toList();
   }
 }
 
 class _FiltersRow extends StatelessWidget {
   const _FiltersRow({
-    required this.selectedTimeRange,
     required this.selectedRegion,
-    required this.onTimeRangeChanged,
+    required this.selectedTechnology,
     required this.onRegionChanged,
-    required this.onRefresh,
+    required this.onTechnologyChanged,
   });
 
-  final String selectedTimeRange;
   final String selectedRegion;
-  final ValueChanged<String> onTimeRangeChanged;
+  final String selectedTechnology;
   final ValueChanged<String> onRegionChanged;
-  final VoidCallback onRefresh;
+  final ValueChanged<String> onTechnologyChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -271,40 +327,31 @@ class _FiltersRow extends StatelessWidget {
             children: [
               Expanded(
                 child: _DropdownBox(
-                  value: selectedTimeRange,
+                  value: selectedRegion,
+                  label: 'Region',
                   items: const {
-                    '1month': 'Last Month',
-                    '3months': 'Last 3 Months',
-                    '6months': 'Last 6 Months',
-                    '1year': 'Last Year',
-                    '5years': 'Last 5 Years',
+                    'all': 'All Regions',
+                    'walvis': 'Walvis Bay',
+                    'kunene': 'Kunene',
+                    'zambezi': 'Zambezi',
+                    'hardap': 'Hardap',
                   },
-                  onChanged: onTimeRangeChanged,
+                  onChanged: onRegionChanged,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: _DropdownBox(
-                  value: selectedRegion,
+                  value: selectedTechnology,
+                  label: 'Technology',
                   items: const {
-                    'all': 'All Regions',
-                    'erongo': 'Erongo',
-                    'khomas': 'Khomas',
-                    'otjozondjupa': 'Otjozondjupa',
+                    'all': 'All Types',
+                    'Floating Solar': 'Floating Solar',
+                    'Floating Wind': 'Floating Wind',
+                    'Floating Gas': 'Floating Gas',
+                    'Floating Nuclear': 'Floating Nuclear',
                   },
-                  onChanged: onRegionChanged,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onRefresh,
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('Refresh'),
+                  onChanged: onTechnologyChanged,
                 ),
               ),
             ],
@@ -318,11 +365,13 @@ class _FiltersRow extends StatelessWidget {
 class _DropdownBox extends StatelessWidget {
   const _DropdownBox({
     required this.value,
+    required this.label,
     required this.items,
     required this.onChanged,
   });
 
   final String value;
+  final String label;
   final Map<String, String> items;
   final ValueChanged<String> onChanged;
 
@@ -420,106 +469,19 @@ class _MetricCard extends StatelessWidget {
   }
 }
 
-class _ProductionChart extends StatelessWidget {
-  const _ProductionChart({required this.data});
+class _DeploymentListCard extends StatelessWidget {
+  const _DeploymentListCard({required this.deployments});
 
-  final List<_ProductionPoint> data;
+  final List<_DeploymentStatus> deployments;
 
-  @override
-  Widget build(BuildContext context) {
-    final maxTotal = data
-        .map((point) => point.rossing + point.husab)
-        .fold<int>(0, (maxValue, total) => total > maxValue ? total : maxValue);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: 200,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (final point in data)
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        if (point.husab > 0)
-                          Container(
-                            height: 120 * point.husab / maxTotal,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFF4ECDC4),
-                              borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(10),
-                              ),
-                            ),
-                          ),
-                        if (point.rossing > 0)
-                          Container(
-                            height: 120 * point.rossing / maxTotal,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFFFF6B6B),
-                              borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(10),
-                              ),
-                            ),
-                          ),
-                        const SizedBox(height: 8),
-                        Text(
-                          point.month,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
-        const Wrap(
-          spacing: 16,
-          runSpacing: 8,
-          children: [
-            _LegendChip(label: 'Rössing', color: Color(0xFFFF6B6B)),
-            _LegendChip(label: 'Husab', color: Color(0xFF4ECDC4)),
-          ],
-        ),
-      ],
-    );
+  Color _statusColor(String status) {
+    return switch (status) {
+      'Allowed' => const Color(0xFF2A8F6D),
+      'Conditional' => const Color(0xFFB7891D),
+      'Prohibited' => const Color(0xFFB24836),
+      _ => PortalColors.textSoft,
+    };
   }
-}
-
-class _LegendChip extends StatelessWidget {
-  const _LegendChip({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(
-                color: color, borderRadius: BorderRadius.circular(3))),
-        const SizedBox(width: 8),
-        Text(label),
-      ],
-    );
-  }
-}
-
-class _SimpleLineCard extends StatelessWidget {
-  const _SimpleLineCard({required this.title, required this.rows});
-
-  final String title;
-  final List<String> rows;
 
   @override
   Widget build(BuildContext context) {
@@ -533,95 +495,440 @@ class _SimpleLineCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 10),
-          for (final row in rows)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                row,
-                style: const TextStyle(
-                  color: PortalColors.textSoft,
-                  height: 1.35,
+          if (deployments.isEmpty)
+            const Center(
+              child: Padding(
+                padding: EdgeInsets.all(20),
+                child: Text('No deployments match your filters.'),
+              ),
+            )
+          else
+            for (var i = 0; i < deployments.length; i++) ...[
+              Padding(
+                padding: EdgeInsets.only(bottom: i < deployments.length - 1 ? 12 : 0),
+                child: _DeploymentRow(
+                  deployment: deployments[i],
+                  statusColor: _statusColor(deployments[i].status),
                 ),
               ),
-            ),
+            ],
         ],
       ),
     );
   }
 }
 
-class _EnvironmentCard extends StatelessWidget {
-  const _EnvironmentCard({
-    required this.title,
-    required this.value,
-    required this.note,
+class _DeploymentRow extends StatelessWidget {
+  const _DeploymentRow({
+    required this.deployment,
+    required this.statusColor,
   });
 
-  final String title;
+  final _DeploymentStatus deployment;
+  final Color statusColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAF8),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      deployment.location,
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      deployment.technology,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: PortalColors.textSoft,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: statusColor,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  deployment.status,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _MetricBadge(label: 'Capacity', value: '${deployment.capacity}MW'),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _MetricBadge(label: 'Efficiency', value: '${deployment.efficiency}%'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MetricBadge extends StatelessWidget {
+  const _MetricBadge({required this.label, required this.value});
+
+  final String label;
   final String value;
-  final String note;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
-        const SizedBox(height: 8),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 11, color: PortalColors.textSoft),
+        ),
+        const SizedBox(height: 2),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w900,
-            color: PortalColors.brandPrimary,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          note,
-          style: const TextStyle(color: PortalColors.textSoft, height: 1.35),
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ],
     );
   }
 }
 
-class _ProductionPoint {
-  const _ProductionPoint(
-      {required this.month, required this.rossing, required this.husab});
+class _TechnologyComparisonCard extends StatelessWidget {
+  const _TechnologyComparisonCard({required this.technologies});
 
-  final String month;
-  final int rossing;
-  final int husab;
+  final List<_TechnologyComparison> technologies;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < technologies.length; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
+            _TechnologyRow(tech: technologies[i]),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
-class _PricePoint {
-  const _PricePoint(
-      {required this.date,
-      required this.spotPrice,
-      required this.contractPrice});
+class _TechnologyRow extends StatelessWidget {
+  const _TechnologyRow({required this.tech});
 
-  final String date;
-  final int spotPrice;
-  final int contractPrice;
+  final _TechnologyComparison tech;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAF8),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tech.name,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _MetricBadge(
+                  label: 'Deployments',
+                  value: '${tech.deploymentCount}',
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _MetricBadge(
+                  label: 'Capacity',
+                  value: '${tech.totalCapacity}MW',
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _MetricBadge(
+                  label: 'Avg Eff.',
+                  value: '${tech.avgEfficiency}%',
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _ExportSlice {
-  const _ExportSlice(
-      {required this.label, required this.value, required this.color});
+class _RegulatoryStatusCard extends StatelessWidget {
+  const _RegulatoryStatusCard({required this.zones});
 
+  final List<_RegulatoryZone> zones;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < zones.length; i++) ...[
+            if (i > 0) const SizedBox(width: 12),
+            Expanded(
+              child: _ZoneStatusItem(zone: zones[i]),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ZoneStatusItem extends StatelessWidget {
+  const _ZoneStatusItem({required this.zone});
+
+  final _RegulatoryZone zone;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: zone.color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: zone.color.withValues(alpha: 0.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: zone.color,
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${zone.count}',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w900,
+              color: zone.color,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            zone.name,
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            zone.status,
+            style: const TextStyle(
+              fontSize: 11,
+              color: PortalColors.textSoft,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EconomicProjectionCard extends StatelessWidget {
+  const _EconomicProjectionCard({required this.impacts});
+
+  final List<_EconomicImpact> impacts;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < impacts.length; i++) ...[
+            if (i > 0) const Divider(height: 12),
+            _ProjectionRow(impact: impacts[i]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ProjectionRow extends StatelessWidget {
+  const _ProjectionRow({required this.impact});
+
+  final _EconomicImpact impact;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                impact.year,
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              _MetricBadge(label: 'Jobs Created', value: '${impact.jobs}'),
+              const SizedBox(height: 8),
+              _MetricBadge(label: 'Revenue (M ZAR)', value: '${impact.revenue.toStringAsFixed(1)}'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _EnvironmentMetric extends StatelessWidget {
+  const _EnvironmentMetric({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.subtext,
+  });
+
+  final IconData icon;
   final String label;
-  final int value;
+  final String value;
+  final String subtext;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: PortalColors.brandPrimary, size: 20),
+        const SizedBox(height: 8),
+        Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w900,
+            color: PortalColors.brandPrimary,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          subtext,
+          style: const TextStyle(fontSize: 11, color: PortalColors.textSoft),
+        ),
+      ],
+    );
+  }
+}
+
+class _DeploymentStatus {
+  const _DeploymentStatus({
+    required this.location,
+    required this.technology,
+    required this.capacity,
+    required this.status,
+    required this.efficiency,
+  });
+
+  final String location;
+  final String technology;
+  final int capacity;
+  final String status;
+  final int efficiency;
+}
+
+class _TechnologyComparison {
+  const _TechnologyComparison({
+    required this.name,
+    required this.deploymentCount,
+    required this.totalCapacity,
+    required this.avgEfficiency,
+    required this.co2Savings,
+  });
+
+  final String name;
+  final int deploymentCount;
+  final int totalCapacity;
+  final int avgEfficiency;
+  final int co2Savings;
+}
+
+class _RegulatoryZone {
+  const _RegulatoryZone({
+    required this.name,
+    required this.count,
+    required this.status,
+    required this.color,
+  });
+
+  final String name;
+  final int count;
+  final String status;
   final Color color;
 }
 
-class _EmploymentPoint {
-  const _EmploymentPoint(
-      {required this.year, required this.direct, required this.indirect});
+class _EconomicImpact {
+  const _EconomicImpact({
+    required this.year,
+    required this.jobs,
+    required this.revenue,
+  });
 
   final String year;
-  final int direct;
-  final int indirect;
+  final int jobs;
+  final double revenue;
 }

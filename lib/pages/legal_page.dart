@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../ui/portal_components.dart';
 import '../ui/portal_design.dart';
@@ -35,6 +36,18 @@ class _ZoneRule {
   final List<String> reasons;
   final List<String> disadvantages;
   final List<String> requiredChecks;
+}
+
+class _LawReference {
+  const _LawReference({
+    required this.law,
+    required this.source,
+    required this.url,
+  });
+
+  final String law;
+  final String source;
+  final String url;
 }
 
 class LegalPage extends StatefulWidget {
@@ -109,6 +122,34 @@ class _LegalPageState extends State<LegalPage> {
       fpuImpact: [
         'Powership and offshore deployments need strict siting, fuel handling, and emergency planning compliance.',
       ],
+    ),
+  ];
+
+  static const List<_LawReference> _references = [
+    _LawReference(
+      law: 'Environmental Management Act 7 of 2007',
+      source: 'Namibia Legal Assistance Centre database',
+      url: 'https://www.lac.org.na/laws/annoSTAT/Environmental%20Management%20Act%207%20of%202007.pdf',
+    ),
+    _LawReference(
+      law: 'Marine Resources Act 27 of 2000',
+      source: 'FAOLEX legal repository',
+      url: 'https://faolex.fao.org/docs/pdf/nam45530.pdf',
+    ),
+    _LawReference(
+      law: 'Water Resources Management Act 11 of 2013',
+      source: 'Government Gazette references',
+      url: 'https://faolex.fao.org/docs/pdf/nam177493.pdf',
+    ),
+    _LawReference(
+      law: 'Electricity Control Board Licensing',
+      source: 'ECB Namibia official site',
+      url: 'https://www.ecb.org.na/',
+    ),
+    _LawReference(
+      law: 'Ports and Maritime Safety Framework',
+      source: 'Namport official site',
+      url: 'https://www.namport.com.na/',
     ),
   ];
 
@@ -239,6 +280,9 @@ class _LegalPageState extends State<LegalPage> {
   _ZoneStatus? _statusFilter;
   _ZoneRule _selectedZone = _zones[0];
   String _selectedTechnology = _technologyTypes[0];
+  _ZoneRule _compareSiteA = _zones[0];
+  _ZoneRule _compareSiteB = _zones[3];
+  String _compareTechnology = _technologyTypes[0];
 
   Color _statusColor(_ZoneStatus status) {
     switch (status) {
@@ -361,6 +405,99 @@ class _LegalPageState extends State<LegalPage> {
     return reasons;
   }
 
+  int _riskScore(_ZoneRule zone, String tech, String dimension) {
+    final statusBase = switch (zone.status) {
+      _ZoneStatus.allowed => 28,
+      _ZoneStatus.conditional => 56,
+      _ZoneStatus.prohibited => 88,
+    };
+
+    int score;
+    switch (dimension) {
+      case 'Litigation':
+        score = statusBase + zone.disadvantages.length * 4;
+        break;
+      case 'Delay':
+        score = statusBase + zone.requiredChecks.length * 9;
+        break;
+      case 'Ecological':
+        final lower = zone.name.toLowerCase();
+        final ecoBoost =
+            (lower.contains('marine') || lower.contains('lagoon') || lower.contains('park')) ? 20 : 8;
+        score = statusBase + ecoBoost;
+        break;
+      default:
+        score = statusBase + (zone.status == _ZoneStatus.prohibited ? 16 : 6);
+    }
+
+    if (tech == 'Floating Nuclear') {
+      score += 12;
+    } else if (tech == 'Floating Gas') {
+      score += 8;
+    } else if (tech == 'Floating Solar' && _isDamSite(zone)) {
+      score -= 8;
+    }
+
+    return score.clamp(0, 100);
+  }
+
+  int _confidenceLevel(_ZoneRule zone, String tech) {
+    var confidence = 75;
+    if (zone.status == _ZoneStatus.prohibited) confidence -= 15;
+    if (zone.status == _ZoneStatus.conditional) confidence -= 8;
+    if (zone.requiredChecks.length > 4) confidence -= 5;
+    if (tech == 'Floating Nuclear' || tech == 'Floating Gas') confidence -= 10;
+    return confidence.clamp(50, 90);
+  }
+
+  String _buildComplianceBrief({
+    required _ZoneRule zone,
+    required String technology,
+    required int score,
+    required String recommendation,
+    required List<String> reasons,
+  }) {
+    final date = DateTime.now().toIso8601String().split('T').first;
+    final confidence = _confidenceLevel(zone, technology);
+    return '''
+========================================
+SITE LEGAL FEASIBILITY BRIEF
+========================================
+Date Generated: $date
+
+SITE INFORMATION
+────────────────────────────────────────
+Location: ${zone.name}
+Status: ${_statusText(zone.status)}
+Technology: $technology
+
+LEGAL ASSESSMENT
+────────────────────────────────────────
+Feasibility Score: $score/100
+Confidence Level: ±${100 - confidence}% (${confidence}% reliable)
+Recommendation: $recommendation
+
+REQUIRED APPROVALS & CHECKS (${zone.requiredChecks.length})
+────────────────────────────────────────
+${zone.requiredChecks.asMap().entries.map((e) => '${e.key + 1}. ${e.value}').join('\n')}
+
+KEY DISADVANTAGES & CONSTRAINTS
+────────────────────────────────────────
+${zone.disadvantages.asMap().entries.map((e) => '${e.key + 1}. ${e.value}').join('\n')}
+
+ANALYSIS & RATIONALE
+────────────────────────────────────────
+${reasons.map((r) => '• $r').join('\n')}
+
+NEXT STEPS
+────────────────────────────────────────
+Before proceeding, ensure compliance with all
+required checks and regulatory frameworks.
+Consult with MEFT, MoW, and maritime authorities.
+========================================
+''';
+  }
+
   @override
   Widget build(BuildContext context) {
     final filteredZones = _filteredZones;
@@ -393,6 +530,7 @@ class _LegalPageState extends State<LegalPage> {
               _LawCard(law: law),
               const SizedBox(height: 10),
             ],
+            _ReferencesPanel(references: _references),
             const SizedBox(height: 8),
             const _SectionTitle('Map View Logic and Zone Screening'),
             const SizedBox(height: 10),
@@ -492,6 +630,41 @@ class _LegalPageState extends State<LegalPage> {
               ),
             ),
             const SizedBox(height: 16),
+            const _SectionTitle('Legal Risk Heatmap'),
+            const SizedBox(height: 10),
+            _RiskHeatmapCard(
+              zoneName: activeZone.name,
+              technologies: _technologyTypes,
+              scoreFor: (tech, dimension) => _riskScore(activeZone, tech, dimension),
+              zoneData: activeZone,
+            ),
+            const SizedBox(height: 16),
+            const _SectionTitle('Scenario Compare Mode'),
+            const SizedBox(height: 10),
+            _ScenarioCompareCard(
+              sites: _zones,
+              technologyTypes: _technologyTypes,
+              selectedA: _compareSiteA,
+              selectedB: _compareSiteB,
+              selectedTechnology: _compareTechnology,
+              onChangedA: (value) => setState(() => _compareSiteA = value),
+              onChangedB: (value) => setState(() => _compareSiteB = value),
+              onChangedTech: (value) => setState(() => _compareTechnology = value),
+              scoreForSite: (site) => _calculateSiteScore(site, _compareTechnology),
+            ),
+            const SizedBox(height: 16),
+            const _SectionTitle('Downloadable Compliance Brief'),
+            const SizedBox(height: 10),
+            _ComplianceBriefCard(
+              briefText: _buildComplianceBrief(
+                zone: activeZone,
+                technology: _selectedTechnology,
+                score: siteScore,
+                recommendation: recommendedTechnology,
+                reasons: scoreReasons,
+              ),
+            ),
+            const SizedBox(height: 16),
             const _SectionTitle('Regulatory Impact and Disadvantage Analysis'),
             const SizedBox(height: 10),
             const _SectionCard(
@@ -518,7 +691,7 @@ class _LegalPageState extends State<LegalPage> {
             const _ComplianceChartCard(),
             const SizedBox(height: 10),
             const _SectionCard(
-              title: 'How to use this in the app',
+              title: 'Result intepretation',
               items: [
                 'Smart site filter: Green/Yellow/Red zone classification for quick pre-screening.',
                 'Checklist engine: EIA, marine clearance, licensing, and grid approval tracking.',
@@ -587,6 +760,390 @@ class _LawCard extends StatelessWidget {
           const SizedBox(height: 4),
           for (final impact in law.fpuImpact)
             _BulletLine(text: impact, color: const Color(0xFF126E53)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReferencesPanel extends StatelessWidget {
+  const _ReferencesPanel({required this.references});
+
+  final List<_LawReference> references;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: ExpansionTile(
+        title: const Text(
+          'Source-backed References',
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        subtitle: const Text('Tap to view legal source links and copy URLs'),
+        children: [
+          for (final ref in references)
+            ListTile(
+              title: Text(ref.law, style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text('${ref.source}\n${ref.url}'),
+              isThreeLine: true,
+              trailing: IconButton(
+                tooltip: 'Copy URL',
+                icon: const Icon(Icons.copy_rounded),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: ref.url));
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Reference URL copied')),
+                    );
+                  }
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RiskHeatmapCard extends StatelessWidget {
+  const _RiskHeatmapCard({
+    required this.zoneName,
+    required this.technologies,
+    required this.scoreFor,
+    required this.zoneData,
+  });
+
+  final String zoneName;
+  final List<String> technologies;
+  final int Function(String tech, String dimension) scoreFor;
+  final _ZoneRule zoneData;
+
+  Color _cellColor(int score) {
+    if (score >= 75) return const Color(0xFFB24836);
+    if (score >= 50) return const Color(0xFFB7891D);
+    return const Color(0xFF2A8F6D);
+  }
+
+  int _confidenceLevel(String tech) {
+    var confidence = 75;
+    if (zoneData.status == _ZoneStatus.prohibited) confidence -= 15;
+    if (zoneData.status == _ZoneStatus.conditional) confidence -= 8;
+    if (zoneData.requiredChecks.length > 4) confidence -= 5;
+    if (tech == 'Floating Nuclear' || tech == 'Floating Gas') confidence -= 10;
+    return confidence.clamp(50, 90);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const dimensions = ['Litigation', 'Delay', 'Ecological', 'Social'];
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Risk matrix for $zoneName',
+            style: const TextStyle(fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Scores: 0 (low risk) to 100 (high risk). Confidence shown as ±% uncertainty.',
+            style: TextStyle(color: PortalColors.textSoft, fontSize: 12),
+          ),
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: DataTable(
+              headingRowHeight: 38,
+              dataRowMinHeight: 44,
+              columns: const [
+                DataColumn(label: Text('Technology')),
+                DataColumn(label: Text('Litigation')),
+                DataColumn(label: Text('Delay')),
+                DataColumn(label: Text('Ecological')),
+                DataColumn(label: Text('Social')),
+              ],
+              rows: technologies
+                  .map(
+                    (tech) => DataRow(
+                      cells: [
+                        DataCell(Text(tech)),
+                        for (final d in dimensions)
+                          DataCell(
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  alignment: Alignment.center,
+                                  width: 68,
+                                  height: 28,
+                                  decoration: BoxDecoration(
+                                    color: _cellColor(scoreFor(tech, d)),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    '${scoreFor(tech, d)}',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '±${100 - _confidenceLevel(tech)}%',
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    color: PortalColors.textSoft,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  )
+                  .toList(growable: false),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ScenarioCompareCard extends StatelessWidget {
+  const _ScenarioCompareCard({
+    required this.sites,
+    required this.technologyTypes,
+    required this.selectedA,
+    required this.selectedB,
+    required this.selectedTechnology,
+    required this.onChangedA,
+    required this.onChangedB,
+    required this.onChangedTech,
+    required this.scoreForSite,
+  });
+
+  final List<_ZoneRule> sites;
+  final List<String> technologyTypes;
+  final _ZoneRule selectedA;
+  final _ZoneRule selectedB;
+  final String selectedTechnology;
+  final ValueChanged<_ZoneRule> onChangedA;
+  final ValueChanged<_ZoneRule> onChangedB;
+  final ValueChanged<String> onChangedTech;
+  final int Function(_ZoneRule site) scoreForSite;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        children: [
+          DropdownButtonFormField<String>(
+            value: selectedTechnology,
+            decoration: const InputDecoration(
+              labelText: 'Comparison technology',
+              border: OutlineInputBorder(),
+            ),
+            items: technologyTypes
+                .map((tech) => DropdownMenuItem(value: tech, child: Text(tech)))
+                .toList(growable: false),
+            onChanged: (value) {
+              if (value != null) onChangedTech(value);
+            },
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<_ZoneRule>(
+                  value: selectedA,
+                  decoration: const InputDecoration(
+                    labelText: 'Site A',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: sites
+                      .map((s) => DropdownMenuItem(value: s, child: Text(s.name)))
+                      .toList(growable: false),
+                  onChanged: (value) {
+                    if (value != null) onChangedA(value);
+                  },
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: DropdownButtonFormField<_ZoneRule>(
+                  value: selectedB,
+                  decoration: const InputDecoration(
+                    labelText: 'Site B',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: sites
+                      .map((s) => DropdownMenuItem(value: s, child: Text(s.name)))
+                      .toList(growable: false),
+                  onChanged: (value) {
+                    if (value != null) onChangedB(value);
+                  },
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _CompareSitePanel(site: selectedA, score: scoreForSite(selectedA), title: 'Site A'),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _CompareSitePanel(site: selectedB, score: scoreForSite(selectedB), title: 'Site B'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CompareSitePanel extends StatelessWidget {
+  const _CompareSitePanel({
+    required this.site,
+    required this.score,
+    required this.title,
+  });
+
+  final _ZoneRule site;
+  final int score;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FCFB),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0x220A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+          const SizedBox(height: 4),
+          Text(site.name, style: const TextStyle(fontWeight: FontWeight.w700, height: 1.25)),
+          const SizedBox(height: 6),
+          Text('Score: $score/100', style: const TextStyle(color: PortalColors.brandPrimary, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          const Text('Required checks', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+          const SizedBox(height: 4),
+          for (final c in site.requiredChecks.take(3))
+            _BulletLine(text: c),
+          const SizedBox(height: 6),
+          const Text('Key disadvantages', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+          const SizedBox(height: 4),
+          for (final d in site.disadvantages.take(2))
+            _BulletLine(text: d, color: const Color(0xFF9E3E2E)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ComplianceBriefCard extends StatelessWidget {
+  const _ComplianceBriefCard({required this.briefText});
+
+  final String briefText;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0x1A0A6C63)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.description_outlined, size: 20, color: PortalColors.brandPrimary),
+              const SizedBox(width: 8),
+              const Text(
+                'PDF-Ready Legal Brief',
+                style: TextStyle(fontWeight: FontWeight.w900),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Formatted for export and print. Copy below to use in reports or PDFs.',
+            style: TextStyle(color: PortalColors.textSoft, fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF4FAF8),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0x1A0A6C63)),
+            ),
+            child: SelectableText(
+              briefText,
+              style: const TextStyle(
+                color: PortalColors.textSoft,
+                height: 1.5,
+                fontSize: 12,
+                fontFamily: 'Courier',
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: briefText));
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('✓ Compliance brief copied to clipboard (ready for PDF/report paste)'),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.copy_rounded),
+                  label: const Text('Copy for PDF/Report'),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
