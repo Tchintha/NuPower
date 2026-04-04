@@ -28,7 +28,9 @@ class FPUReactorTypeCard extends StatelessWidget {
             width: isSelected ? 2.5 : 1.5,
           ),
           borderRadius: BorderRadius.circular(14),
-          color: isSelected ? const Color(0xFF0A6C63).withValues(alpha: 0.05) : Colors.transparent,
+          color: isSelected
+              ? const Color(0xFF0A6C63).withValues(alpha: 0.05)
+              : Colors.transparent,
         ),
         padding: const EdgeInsets.all(14),
         child: Column(
@@ -114,7 +116,8 @@ class GeologicalRiskCard extends StatelessWidget {
                   color: riskColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 child: Text(
                   geo.riskLevel,
                   style: TextStyle(
@@ -145,7 +148,8 @@ class GeologicalRiskCard extends StatelessWidget {
               Expanded(
                 child: _RiskMetricTile(
                   label: 'Earthquake',
-                  value: '${(geo.earthquakeLikelihood * 100).toStringAsFixed(0)}%',
+                  value:
+                      '${(geo.earthquakeLikelihood * 100).toStringAsFixed(0)}%',
                 ),
               ),
               const SizedBox(width: 8),
@@ -311,7 +315,8 @@ class EconomicImpactCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.trending_up_rounded, color: Colors.green[700], size: 26),
+              Icon(Icons.trending_up_rounded,
+                  color: Colors.green[700], size: 26),
               const SizedBox(width: 10),
               Text(
                 'Economic Impact',
@@ -337,12 +342,14 @@ class EconomicImpactCard extends StatelessWidget {
               ),
               _EconomicMetricBox(
                 icon: Icons.monetization_on_rounded,
-                value: '\$${(economy.estimatedInvestment / 1000).toStringAsFixed(1)}B',
+                value:
+                    '\$${(economy.estimatedInvestment / 1000).toStringAsFixed(1)}B',
                 label: 'Investment',
               ),
               _EconomicMetricBox(
                 icon: Icons.bar_chart_rounded,
-                value: '${economy.industrialGrowthPotential.toStringAsFixed(0)}%',
+                value:
+                    '${economy.industrialGrowthPotential.toStringAsFixed(0)}%',
                 label: 'Growth',
               ),
             ],
@@ -458,7 +465,8 @@ class EnvironmentalImpactCard extends StatelessWidget {
                   color: impactColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 child: Text(
                   environment.impactLevel,
                   style: TextStyle(
@@ -489,14 +497,16 @@ class EnvironmentalImpactCard extends StatelessWidget {
               Expanded(
                 child: _ImpactMetricTile(
                   label: 'Thermal',
-                  value: '${environment.thermalPollutionScore.toStringAsFixed(0)}/100',
+                  value:
+                      '${environment.thermalPollutionScore.toStringAsFixed(0)}/100',
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _ImpactMetricTile(
                   label: 'Marine Stress',
-                  value: '${environment.marineEcosystemStress.toStringAsFixed(0)}/100',
+                  value:
+                      '${environment.marineEcosystemStress.toStringAsFixed(0)}/100',
                 ),
               ),
             ],
@@ -629,7 +639,8 @@ class FPURecommendationCard extends StatelessWidget {
                   color: recommendColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 child: Text(
                   'Score: ${recommendation.overallScore.toStringAsFixed(0)}/100',
                   style: TextStyle(
@@ -656,20 +667,20 @@ class FPURecommendationCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             ...recommendation.keyBenefits.map((benefit) => Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Row(
-                children: [
-                  Icon(Icons.check, size: 16, color: Colors.green[600]),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      benefit,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      Icon(Icons.check, size: 16, color: Colors.green[600]),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          benefit,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            )),
+                )),
           ],
           const SizedBox(height: 12),
           if (recommendation.keyLimitations.isNotEmpty) ...[
@@ -681,21 +692,525 @@ class FPURecommendationCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             ...recommendation.keyLimitations.map((limitation) => Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      Icon(Icons.warning, size: 16, color: Colors.orange[600]),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          limitation,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                )),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class PowerForecastCard extends StatelessWidget {
+  final NamibiaSiteProfile site;
+  final String technology;
+  final PowerForecastResult result;
+
+  const PowerForecastCard({
+    super.key,
+    required this.site,
+    required this.technology,
+    required this.result,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.blue[50]!, Colors.cyan[50]!],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.blue[200]!, width: 1.5),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.auto_graph_rounded, color: Colors.blue[800], size: 26),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'AI Power Output Forecaster',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    Text(
+                      '${site.name} • $technology • ${site.populationApprox.toString()} people in catchment',
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _ForecastMetric(
+                  label: 'Hourly',
+                  value: '${result.hourlyKwh.toStringAsFixed(0)} kWh',
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _ForecastMetric(
+                  label: 'Daily',
+                  value: '${result.dailyKwh.toStringAsFixed(0)} kWh',
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _ForecastMetric(
+                  label: 'Monthly',
+                  value: '${result.monthlyKwh.toStringAsFixed(0)} kWh',
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Annual forecast: ${result.annualKwh.toStringAsFixed(0)} kWh  •  Adjusted CF: ${(result.adjustedCapacityFactor * 100).toStringAsFixed(0)}%',
+            style: const TextStyle(
+                fontWeight: FontWeight.w700, color: Colors.black87),
+          ),
+          const SizedBox(height: 10),
+          Text(result.summary, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 12),
+          Text(
+            'Hourly profile',
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          _MicroProfileChart(
+              values: result.hourlyProfile.take(12).toList(growable: false),
+              color: Colors.blue[700]!),
+          const SizedBox(height: 12),
+          Text(
+            'Daily trend',
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          _MicroProfileChart(
+              values: result.dailyProfile, color: Colors.cyan[700]!),
+          const SizedBox(height: 12),
+          Text(
+            'Monthly trend',
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          _MicroProfileChart(
+              values: result.monthlyProfile, color: Colors.indigo[700]!),
+          const SizedBox(height: 12),
+          ...result.insights.map(
+            (insight) => Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.warning, size: 16, color: Colors.orange[600]),
+                  Icon(Icons.check_circle_rounded,
+                      size: 16, color: Colors.blue[700]),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
-                      limitation,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ),
+                      child: Text(insight,
+                          style: Theme.of(context).textTheme.bodySmall)),
                 ],
               ),
-            )),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class OceanIntelligenceCard extends StatelessWidget {
+  final NamibiaSiteProfile site;
+  final OceanIntelligenceResult result;
+
+  const OceanIntelligenceCard({
+    super.key,
+    required this.site,
+    required this.result,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scoreColor = result.marineEnergyScore >= 70
+        ? Colors.green
+        : result.marineEnergyScore >= 40
+            ? Colors.orange
+            : Colors.red;
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.teal[50]!, Colors.blueGrey[50]!],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.teal[200]!, width: 1.5),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.waves_rounded, color: Colors.teal[800], size: 26),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Ocean Intelligence Predictor',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    Text(
+                      '${site.name} • ${site.waterBodyType}',
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: scoreColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  '${result.marineEnergyScore.toStringAsFixed(0)} / 100',
+                  style:
+                      TextStyle(color: scoreColor, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _ForecastMetric(
+                  label: 'Wave potential',
+                  value: '${result.waveEnergyPotential.toStringAsFixed(0)}',
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _ForecastMetric(
+                  label: 'Current strength',
+                  value: '${result.currentStrength.toStringAsFixed(0)}',
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(result.summary, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 8),
+          Text(
+            'Best zone: ${result.bestZone}',
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          Text(
+            'Best technology: ${result.bestTechnology}',
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Seasonal energy pattern',
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          _MicroProfileChart(
+              values: result.seasonalPattern, color: Colors.teal[700]!),
+          const SizedBox(height: 12),
+          ...result.insights.map(
+            (insight) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.radar_rounded, size: 16, color: Colors.teal[700]),
+                  const SizedBox(width: 8),
+                  Expanded(
+                      child: Text(insight,
+                          style: Theme.of(context).textTheme.bodySmall)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SiteSuitabilityCard extends StatelessWidget {
+  final NamibiaSiteProfile site;
+  final SiteSuitabilityResult result;
+
+  const SiteSuitabilityCard({
+    super.key,
+    required this.site,
+    required this.result,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scoreColor = result.verdict == 'Restricted'
+        ? Colors.red
+        : result.viabilityScore >= 75
+            ? Colors.green
+            : result.viabilityScore >= 50
+                ? Colors.orange
+                : Colors.red;
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.green[50]!, Colors.teal[50]!.withValues(alpha: 0.6)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.green[200]!, width: 1.5),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.place_rounded, color: Colors.green[800], size: 26),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'AI Site Suitability Engine',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    Text(
+                      '${site.name} • population ${site.populationApprox.toString()}',
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: scoreColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  result.verdict,
+                  style:
+                      TextStyle(color: scoreColor, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _ForecastMetric(
+                  label: 'Viability score',
+                  value: '${result.viabilityScore.toStringAsFixed(0)}%',
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _ForecastMetric(
+                  label: 'Infrastructure',
+                  value:
+                      '${(site.infrastructureIndex * 100).toStringAsFixed(0)}%',
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          LinearProgressIndicator(
+            value: result.viabilityScore / 100,
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(999),
+            valueColor: AlwaysStoppedAnimation<Color>(scoreColor),
+            backgroundColor: Colors.white.withValues(alpha: 0.7),
+          ),
+          const SizedBox(height: 12),
+          Text(result.summary, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 10),
+          Text(
+            'Best use case: ${result.bestUseCase}',
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Why the engine scored this site',
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          ...result.drivers.map(
+            (driver) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.check_circle_rounded,
+                      size: 16, color: Colors.green[700]),
+                  const SizedBox(width: 8),
+                  Expanded(
+                      child: Text(driver,
+                          style: Theme.of(context).textTheme.bodySmall)),
+                ],
+              ),
+            ),
+          ),
+          if (result.warnings.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Constraints and warnings',
+              style: Theme.of(context)
+                  .textTheme
+                  .titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            ...result.warnings.map(
+              (warning) => Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.warning_rounded,
+                        size: 16, color: Colors.orange[800]),
+                    const SizedBox(width: 8),
+                    Expanded(
+                        child: Text(warning,
+                            style: Theme.of(context).textTheme.bodySmall)),
+                  ],
+                ),
+              ),
+            ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ForecastMetric extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _ForecastMetric({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        children: [
+          Text(label,
+              style: const TextStyle(
+                  fontSize: 11,
+                  color: Colors.grey,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MicroProfileChart extends StatelessWidget {
+  final List<double> values;
+  final Color color;
+
+  const _MicroProfileChart({required this.values, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    if (values.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    final maxValue = values.reduce((a, b) => a > b ? a : b);
+    return SizedBox(
+      height: 62,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          for (final value in values)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 400),
+                  height: maxValue == 0 ? 2 : 54 * (value / maxValue),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.82),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
