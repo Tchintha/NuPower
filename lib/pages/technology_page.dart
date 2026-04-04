@@ -140,7 +140,7 @@ class TechnologyPage extends StatelessWidget {
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Navigate to FPU Simulator from the main navigation bar'),
+                    content: Text('Navigate to Emulator from the main navigation bar'),
                     duration: Duration(seconds: 2),
                   ),
                 );

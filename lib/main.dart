@@ -250,7 +250,6 @@ class _AppShellState extends State<AppShell> {
         title: 'Safety',
         icon: Icons.health_and_safety_rounded,
         body: SafetyPage(),
-        isPrimary: true,
       ),
       _AppPage(
         title: 'Education',
@@ -262,9 +261,10 @@ class _AppShellState extends State<AppShell> {
           icon: Icons.memory_rounded,
           body: TechnologyPage()),
       const _AppPage(
-          title: 'FPU Simulator',
+          title: 'Emulator',
           icon: Icons.power_settings_new_rounded,
-          body: FPUDeploymentPage()),
+          body: FPUDeploymentPage(),
+          isPrimary: true),
       const _AppPage(
           title: 'NuChat',
           icon: Icons.chat_rounded,
