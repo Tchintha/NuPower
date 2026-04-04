@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 
 class GroqApi {
   static const String _baseUrl = 'https://api.groq.com/openai/v1/chat/completions';
-  static const String _apiKey = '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';
+  static const String _apiKey = 'api placeholder';
   static const String _model = 'llama-3.3-70b-versatile';
 
   static Future<String> generateResponse(List<Map<String, String>> history) async {
