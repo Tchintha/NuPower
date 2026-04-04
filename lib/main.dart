@@ -261,7 +261,7 @@ class _AppShellState extends State<AppShell> {
           icon: Icons.memory_rounded,
           body: TechnologyPage()),
       const _AppPage(
-          title: 'Emulator',
+          title: 'Simulatios',
           icon: Icons.power_settings_new_rounded,
           body: FPUDeploymentPage(),
           isPrimary: true),
